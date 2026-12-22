@@ -1,4 +1,6 @@
+import { CircleAlert } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { LotusMark } from './LotusMark'
 
 /** An error message with a recovery action. */
 export function ErrorNotice({ message, onRetry }: { message: string; onRetry: () => void }) {
@@ -9,9 +11,15 @@ export function ErrorNotice({ message, onRetry }: { message: string; onRetry: ()
   }
 
   return (
-    <div role="alert" className="rounded-sm border border-laterite bg-laterite-tint p-5">
-      <p className="font-semibold text-laterite">{message}</p>
-      <button type="button" className="btn btn-primary mt-4" onClick={retry}>
+    <div
+      role="alert"
+      className="flex flex-col items-start gap-4 rounded-3xl bg-alert-tint p-6 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p className="flex gap-3 font-semibold text-alert">
+        <CircleAlert aria-hidden="true" className="shrink-0" />
+        <span>{message}</span>
+      </p>
+      <button type="button" className="btn btn-primary shrink-0" onClick={retry}>
         Try again
       </button>
     </div>
@@ -20,8 +28,9 @@ export function ErrorNotice({ message, onRetry }: { message: string; onRetry: ()
 
 export function EmptyNotice({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="border-y border-rule py-10 text-center">
-      <p className="text-xl font-semibold">{title}</p>
+    <div className="flex flex-col items-center rounded-3xl bg-blush px-6 py-14 text-center">
+      <LotusMark className="size-12" />
+      <p className="mt-4 text-2xl font-bold tracking-tight">{title}</p>
       {children && <div className="mt-2 text-soft">{children}</div>}
     </div>
   )

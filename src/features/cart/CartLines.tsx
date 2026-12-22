@@ -1,50 +1,57 @@
+import { CircleAlert, Trash2 } from 'lucide-react'
 import type { Item } from '../../api/types'
 import { formatRupees } from '../../lib/money'
+import { ProductImage } from '../catalogue/ProductImage'
 import { priceCart } from './cart'
 import { useCart } from './CartContext'
 import { QuantityControl } from './QuantityControl'
 
 export function CartLines({ items }: { items: Item[] }) {
   const { cart, removeLine } = useCart()
-  const { rows, total } = priceCart(cart.lines, items)
 
   return (
-    <>
-      <ul className="border-t-2 border-leaf">
-        {rows.map(({ itemId, item, quantity, total: lineTotal, problem }) => {
-          const name = item?.name ?? 'Unknown item'
-          return (
-            <li key={itemId} className="border-b border-rule py-4">
+    <ul className="divide-y divide-rule rounded-3xl border border-rule bg-white px-4 sm:px-6">
+      {priceCart(cart.lines, items).rows.map(({ itemId, item, quantity, total, problem }) => {
+        const name = item?.name ?? 'Unknown item'
+        return (
+          <li key={itemId} className="flex gap-4 py-5 sm:gap-6">
+            {item && <ProductImage item={item} className="size-20 shrink-0 rounded-2xl sm:size-28" />}
+            <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-xl">{name}</h3>
-                <p className="text-xl font-bold tabular-nums">{formatRupees(lineTotal)}</p>
+                <h3 className="text-xl tracking-tight">{name}</h3>
+                <p className="text-xl font-bold tabular-nums">{formatRupees(total)}</p>
               </div>
               {item && (
-                <p className="text-base text-soft">
+                <p className="mt-1 text-base text-soft">
                   {quantity} × {formatRupees(item.price)} per {item.unit.toLowerCase()}
                 </p>
               )}
-              {problem && <p className="mt-1 font-semibold text-laterite">{problem}</p>}
-              <div className="mt-3 flex flex-wrap items-start justify-between gap-2">
-                {item && item.active && item.stock > 0 && <QuantityControl item={item} />}
+              {problem && (
+                <p className="mt-2 flex gap-2 font-semibold text-alert">
+                  <CircleAlert aria-hidden="true" size={20} className="mt-0.5 shrink-0" />
+                  <span>{problem}</span>
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-1 max-sm:-ml-24 max-sm:mt-5">
+                {item && item.active && item.stock > 0 && (
+                  <div className="w-48">
+                    <QuantityControl item={item} />
+                  </div>
+                )}
                 <button
                   type="button"
                   aria-label={`Remove ${name} from cart`}
-                  className="min-h-12 px-2 font-semibold text-laterite underline underline-offset-4"
+                  className="btn ml-auto px-3 text-base text-soft hover:bg-alert-tint hover:text-alert"
                   onClick={() => removeLine(itemId)}
                 >
+                  <Trash2 aria-hidden="true" size={20} />
                   Remove
                 </button>
               </div>
-            </li>
-          )
-        })}
-      </ul>
-      <p className="flex items-baseline justify-between py-4 text-2xl font-bold">
-        <span>Total</span>
-        <span className="tabular-nums">{formatRupees(total)}</span>
-      </p>
-      <p className="text-base text-soft">No payment is taken on this website.</p>
-    </>
+            </div>
+          </li>
+        )
+      })}
+    </ul>
   )
 }

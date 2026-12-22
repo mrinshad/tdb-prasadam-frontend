@@ -19,18 +19,20 @@ export function QuantityControl({ item }: { item: Item }) {
 
   return (
     <div>
-      <div className="flex items-center gap-2">
+      <div className={`flex items-center rounded-full ${quantity > 0 ? 'bg-blush' : ''}`}>
         {quantity > 0 && (
           <>
             <button
               type="button"
               aria-label={`Remove one ${item.name}`}
-              className="btn btn-secondary w-12 px-0"
+              className="btn btn-tint size-12 shrink-0 px-0"
               onClick={reduce}
             >
-              <Minus aria-hidden="true" />
+              <Minus aria-hidden="true" size={20} />
             </button>
-            <span className="min-w-20 text-center font-semibold tabular-nums">{quantity} in cart</span>
+            <span className="flex-1 text-center font-semibold whitespace-nowrap tabular-nums">
+              {quantity} in cart
+            </span>
           </>
         )}
         {/* One element for both states, so focus stays put after the first press. */}
@@ -40,13 +42,14 @@ export function QuantityControl({ item }: { item: Item }) {
           aria-label={quantity > 0 ? `Add one more ${item.name}` : `Add to cart: ${item.name}`}
           disabled={max === 0}
           aria-disabled={atMax}
-          className={`btn btn-primary disabled:bg-sand disabled:text-soft aria-disabled:cursor-not-allowed aria-disabled:bg-sand aria-disabled:text-soft ${quantity > 0 ? 'w-12 px-0' : ''}`}
+          className={`btn aria-disabled:cursor-not-allowed aria-disabled:bg-rule aria-disabled:text-soft ${quantity > 0 ? 'btn-primary size-12 shrink-0 px-0' : 'btn-tint w-full px-4'}`}
           onClick={() => !atMax && setQuantity(item, quantity + 1)}
         >
-          {quantity > 0 ? <Plus aria-hidden="true" /> : 'Add to cart'}
+          {max > 0 && <Plus aria-hidden="true" size={20} />}
+          {quantity === 0 && 'Add to cart'}
         </button>
       </div>
-      <p aria-live="polite" className="text-base font-semibold text-laterite">
+      <p aria-live="polite" className="text-base font-medium text-amber not-empty:mt-2">
         {quantity > 0 &&
           quantity === max &&
           (item.maxPerOrder <= item.stock

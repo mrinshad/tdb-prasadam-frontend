@@ -3,8 +3,9 @@ import { ConfirmDialog } from '../components/ConfirmDialog'
 import { ErrorNotice } from '../components/Notice'
 import { useCart } from '../features/cart/CartContext'
 import { Catalogue } from '../features/catalogue/Catalogue'
+import { Hero } from '../features/catalogue/Hero'
 import { OrderGuide } from '../features/catalogue/OrderGuide'
-import { TemplePicker } from '../features/catalogue/TemplePicker'
+import { LoadingTemples, TemplePicker } from '../features/catalogue/TemplePicker'
 import { useTemple } from '../features/catalogue/useTemple'
 
 export function CataloguePage() {
@@ -16,22 +17,24 @@ export function CataloguePage() {
   return (
     <>
       <title>Order prasadam | TDB Prasadam</title>
-      <h1 className="text-3xl sm:text-4xl">Order prasadam, collect at the temple</h1>
-      <OrderGuide />
-      {templesQuery.isError ? (
-        <ErrorNotice message={templesQuery.error.message} onRetry={() => templesQuery.refetch()} />
-      ) : !temple ? (
-        <p role="status">Loading temples…</p>
-      ) : (
-        <div className="space-y-8">
-          <TemplePicker
-            temples={temples}
-            selectedId={temple.id}
-            onSelect={count > 0 ? setRequestedId : selectTemple}
-          />
-          <Catalogue key={temple.id} temple={temple} />
+      <Hero />
+      <div className="column mt-14 space-y-16 sm:mt-20 sm:space-y-24">
+        <div id="temples" tabIndex={-1} className="scroll-mt-8 outline-none">
+          {templesQuery.isError ? (
+            <ErrorNotice message={templesQuery.error.message} onRetry={() => templesQuery.refetch()} />
+          ) : !temple ? (
+            <LoadingTemples />
+          ) : (
+            <TemplePicker
+              temples={temples}
+              selectedId={temple.id}
+              onSelect={count > 0 ? setRequestedId : selectTemple}
+            />
+          )}
         </div>
-      )}
+        {temple && <Catalogue key={temple.id} temple={temple} />}
+        <OrderGuide />
+      </div>
       {temple && requested && (
         <ConfirmDialog
           title={`Change to ${requested.place}?`}

@@ -33,16 +33,16 @@ export function ConfirmDialog(props: Props) {
         event.preventDefault()
         if (!pending) onCancel()
       }}
-      className="m-auto w-[min(30rem,calc(100%-2rem))] rounded-sm border-t-8 border-brass-light bg-cloth p-6 text-ink backdrop:bg-ink/60"
+      className="m-auto w-[min(30rem,calc(100%-2rem))] rounded-3xl bg-sheet p-6 text-ink shadow-lift backdrop:bg-plum/60 sm:p-8"
     >
       <h2 id={`${id}-title`} className="text-2xl">
         {title}
       </h2>
-      <div id={`${id}-body`} className="mt-2">
+      <div id={`${id}-body`} className="mt-3 text-soft">
         {children}
       </div>
       {error && (
-        <p role="alert" className="mt-3 font-semibold text-laterite">
+        <p role="alert" className="mt-3 font-semibold text-alert">
           {error}
         </p>
       )}
@@ -51,7 +51,7 @@ export function ConfirmDialog(props: Props) {
         <button
           type="button"
           aria-disabled={pending}
-          className="btn btn-secondary aria-disabled:opacity-70"
+          className="btn btn-outline aria-disabled:opacity-70"
           onClick={() => !pending && onCancel()}
         >
           {cancelLabel}
