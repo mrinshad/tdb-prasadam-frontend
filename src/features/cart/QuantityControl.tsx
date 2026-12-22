@@ -19,18 +19,18 @@ export function QuantityControl({ item }: { item: Item }) {
 
   return (
     <div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center">
         {quantity > 0 && (
           <>
             <button
               type="button"
               aria-label={`Remove one ${item.name}`}
-              className="btn btn-secondary w-12 px-0"
+              className="btn btn-secondary w-12 shrink-0 px-0"
               onClick={reduce}
             >
               <Minus aria-hidden="true" />
             </button>
-            <span className="min-w-20 text-center font-semibold tabular-nums">{quantity} in cart</span>
+            <span className="min-w-0 flex-1 text-center text-base leading-tight font-semibold tabular-nums">{quantity} in cart</span>
           </>
         )}
         {/* One element for both states, so focus stays put after the first press. */}
@@ -40,13 +40,13 @@ export function QuantityControl({ item }: { item: Item }) {
           aria-label={quantity > 0 ? `Add one more ${item.name}` : `Add to cart: ${item.name}`}
           disabled={max === 0}
           aria-disabled={atMax}
-          className={`btn btn-primary disabled:bg-sand disabled:text-soft aria-disabled:cursor-not-allowed aria-disabled:bg-sand aria-disabled:text-soft ${quantity > 0 ? 'w-12 px-0' : ''}`}
+          className={`btn btn-primary disabled:bg-sandal-deep disabled:text-soft aria-disabled:cursor-not-allowed aria-disabled:bg-sandal-deep aria-disabled:text-soft ${quantity > 0 ? 'w-12 shrink-0 px-0' : 'w-full'}`}
           onClick={() => !atMax && setQuantity(item, quantity + 1)}
         >
           {quantity > 0 ? <Plus aria-hidden="true" /> : 'Add to cart'}
         </button>
       </div>
-      <p aria-live="polite" className="text-base font-semibold text-laterite">
+      <p aria-live="polite" className="mt-1 text-base leading-snug font-semibold text-kumkum">
         {quantity > 0 &&
           quantity === max &&
           (item.maxPerOrder <= item.stock

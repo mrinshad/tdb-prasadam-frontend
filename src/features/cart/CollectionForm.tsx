@@ -55,7 +55,7 @@ export function CollectionForm({ templeId, pending, error, onSubmit }: Props) {
       undefined,
     onChange: (event: { target: { value: string } }) =>
       setDetails({ ...details, [name]: event.target.value }),
-    className: 'field aria-invalid:border-2 aria-invalid:border-laterite',
+    className: 'field aria-invalid:border-2 aria-invalid:border-alert',
   })
 
   return (
@@ -92,7 +92,7 @@ export function CollectionForm({ templeId, pending, error, onSubmit }: Props) {
         <input {...control('collectionDate')} type="date" min={todayIst()} />
       </Field>
       {error && !pending && (
-        <p role="alert" className="rounded-sm border border-laterite bg-laterite-tint p-4 font-semibold text-laterite">
+        <p role="alert" className="rounded-xl bg-alert-tint p-4 font-semibold text-alert">
           {error} Your cart and details are still here.
         </p>
       )}
@@ -100,7 +100,7 @@ export function CollectionForm({ templeId, pending, error, onSubmit }: Props) {
         ref={submitButton}
         type="submit"
         disabled={pending}
-        className="btn btn-primary w-full text-xl disabled:opacity-70"
+        className="btn btn-primary min-h-14 w-full text-xl disabled:opacity-70"
       >
         {pending ? 'Placing your order…' : error ? 'Try again' : 'Place order'}
       </button>
@@ -122,7 +122,7 @@ interface FieldProps {
 function Field({ name, label, hint, error, children }: FieldProps) {
   return (
     <div>
-      <label htmlFor={name} className="mb-1 block font-semibold">
+      <label htmlFor={name} className="mb-1.5 block font-semibold">
         {label}
       </label>
       {hint && (
@@ -132,7 +132,7 @@ function Field({ name, label, hint, error, children }: FieldProps) {
       )}
       {children}
       {error && (
-        <p id={`${name}-error`} className="mt-1 font-semibold text-laterite">
+        <p id={`${name}-error`} className="mt-1.5 font-semibold text-alert">
           {error}
         </p>
       )}

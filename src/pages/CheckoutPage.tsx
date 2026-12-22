@@ -20,13 +20,13 @@ export function CheckoutPage() {
   }, [lineCount])
 
   return (
-    <>
+    <div className="wrap pt-6 sm:pt-10">
       <title>My cart | TDB Prasadam</title>
-      <h1 ref={heading} tabIndex={-1} className="text-3xl outline-none sm:text-4xl">
+      <h1 ref={heading} tabIndex={-1} className="text-4xl outline-none sm:text-5xl">
         Your cart
       </h1>
       {cart.lines.length === 0 ? <EmptyCart /> : <Checkout templeId={cart.templeId} />}
-    </>
+    </div>
   )
 }
 
@@ -84,10 +84,10 @@ function Checkout({ templeId }: { templeId: string }) {
   return (
     <>
       <p className="mt-1 text-soft">Collect from {temple.name}</p>
-      <div className="mt-6 grid gap-x-14 gap-y-10 lg:grid-cols-[3fr_2fr]">
+      <div className="mt-8 grid items-start gap-x-16 gap-y-12 lg:grid-cols-[1fr_27rem]">
         {/* The order is already on its way, so the cart must not change under it. */}
         <section aria-labelledby="cart-heading" inert={pending}>
-          <h2 id="cart-heading" className="mb-3 text-2xl">
+          <h2 id="cart-heading" className="sr-only">
             Prasadam
           </h2>
           <CartLines items={itemsQuery.data} />
@@ -95,8 +95,8 @@ function Checkout({ templeId }: { templeId: string }) {
             Add more prasadam
           </Link>
         </section>
-        <section aria-labelledby="details-heading">
-          <h2 id="details-heading" className="mb-3 text-2xl">
+        <section aria-labelledby="details-heading" className="rounded-3xl bg-sandal p-5 max-sm:-mx-1 sm:p-8">
+          <h2 id="details-heading" className="mb-5 text-3xl">
             Collection details
           </h2>
           <CollectionForm
