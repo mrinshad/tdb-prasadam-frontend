@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { prasadamImages } from '../../assets/images'
 
 const brass = '#d9a83a'
 const brassDark = '#a8761a'
@@ -97,12 +98,22 @@ const pictures: Record<string, ReactNode> = {
   ),
 }
 
-/** Original drawing of an offering on a banana leaf. Decorative: the name is always beside it. */
-export function ItemPicture({ name, className }: { name: string; className?: string }) {
+/** Backgrounds for the drawings, so neighbouring items look different. */
+const grounds = ['#f6dfae', '#efd3c0', '#dfe3c4', '#f3e3cf']
+
+/**
+ * A photo if one is set in assets/images.ts, otherwise an original drawing on
+ * a banana leaf. Decorative: the name is always beside it.
+ */
+export function ItemPicture({ name, className = '' }: { name: string; className?: string }) {
+  const photo = prasadamImages[name]
+  if (photo) return <img src={photo} alt="" className={`object-cover ${className}`} />
+  const ground = grounds[Object.keys(pictures).indexOf(name) % grounds.length] ?? grounds[0]
   return (
-    <svg viewBox="0 0 72 72" className={className} aria-hidden="true">
-      <path d="M3 50C8 32 22 60 36 56s30-22 33-6C66 64 50 70 34 69 18 68 6 63 3 50Z" fill="#7fa35f" />
-      <path d="M5 54c18 9 44 9 62-3" fill="none" stroke="#5d8245" strokeWidth="1.500" />
+    <svg viewBox="-9 -8 90 90" className={className} style={{ background: ground }} aria-hidden="true">
+      <ellipse cx="36" cy="68" rx="34" ry="4" fill="#2b151c" opacity=".12" />
+      <path d="M3 50C8 32 22 60 36 56s30-22 33-6C66 64 50 70 34 69 18 68 6 63 3 50Z" fill="#6f9a55" />
+      <path d="M5 54c18 9 44 9 62-3" fill="none" stroke="#4e7a3d" strokeWidth="1.500" />
       {pictures[name] ?? vessel(cream)}
     </svg>
   )

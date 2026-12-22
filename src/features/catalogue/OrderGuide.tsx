@@ -1,5 +1,6 @@
-import { CircleHelp, ClipboardCheck, ShoppingBasket, X } from 'lucide-react'
-import { useState } from 'react'
+import { ClipboardCheck, ShoppingBasket } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router'
 import { TempleRoof } from '../../components/TempleRoof'
 import { readStorage, writeStorage } from '../../lib/storage'
 import { ItemPicture } from './ItemPicture'
@@ -7,17 +8,27 @@ import { ItemPicture } from './ItemPicture'
 const STORAGE_KEY = 'prasadam.guideHidden'
 
 const steps = [
-  { text: 'Choose your temple', icon: <TempleRoof className="h-9 w-12 text-leaf" /> },
-  { text: 'Select your prasadam', icon: <ItemPicture name="Aravana" className="size-12" /> },
-  { text: 'Add prasadam to your cart', icon: <ShoppingBasket className="size-9 text-leaf" strokeWidth={1.75} /> },
+  { text: 'Choose your temple', icon: <TempleRoof className="w-14 text-kumkum" /> },
+  { text: 'Select your prasadam', icon: <ItemPicture name="Aravana" className="size-22 rounded-full" /> },
+  { text: 'Add prasadam to your cart', icon: <ShoppingBasket className="size-11 text-kumkum" strokeWidth={1.5} /> },
   {
     text: 'Enter collection details and place your order',
-    icon: <ClipboardCheck className="size-9 text-leaf" strokeWidth={1.75} />,
+    icon: <ClipboardCheck className="size-11 text-kumkum" strokeWidth={1.5} />,
   },
 ]
 
 export function OrderGuide() {
+  const { hash, key } = useLocation()
+  const section = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(() => readStorage(STORAGE_KEY) !== 'true')
+
+  // The header link brings the guide back, even after it was hidden.
+  useEffect(() => {
+    if (hash !== '#how-to-order') return
+    setOpen(true)
+    writeStorage(STORAGE_KEY, 'false')
+    section.current?.focus()
+  }, [hash, key])
 
   function toggle() {
     setOpen(!open)
@@ -25,33 +36,44 @@ export function OrderGuide() {
   }
 
   return (
-    <section aria-label="How to order" className="mb-8">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="order-guide"
-        onClick={toggle}
-        className="-ml-2 inline-flex min-h-12 items-center gap-2 rounded-sm px-2 font-semibold text-leaf underline decoration-brass decoration-2 underline-offset-4 hover:bg-leaf-tint"
-      >
-        {open ? <X aria-hidden="true" /> : <CircleHelp aria-hidden="true" />}
-        {open ? 'Hide how to order' : 'How to order'}
-      </button>
-      <ol
-        id="order-guide"
-        hidden={!open}
-        className="mt-2 grid border-y border-rule bg-sand sm:grid-cols-2 lg:grid-cols-4 [&[hidden]]:hidden"
-      >
-        {steps.map((step, index) => (
-          <li key={step.text} className="flex items-center gap-3 px-4 py-2.5 sm:py-4">
-            <span className="flex w-12 shrink-0 justify-center" aria-hidden="true">
-              {step.icon}
-            </span>
-            <span className="leading-snug">
-              <strong>{index + 1}.</strong> {step.text}
-            </span>
-          </li>
-        ))}
-      </ol>
+    <section
+      ref={section}
+      id="how-to-order"
+      tabIndex={-1}
+      aria-labelledby="guide-heading"
+      className="bg-sandal outline-none"
+    >
+      <div className={`wrap ${open ? 'py-8 sm:py-10' : 'py-2'}`}>
+        <div className="flex flex-wrap items-center justify-between gap-x-6">
+          <h2 id="guide-heading" className={open ? 'text-2xl sm:text-3xl' : 'sr-only'}>
+            Four steps to your prasadam
+          </h2>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="order-guide"
+            onClick={toggle}
+            className="min-h-12 font-semibold text-kumkum underline underline-offset-4"
+          >
+            {open ? 'Hide how to order' : 'How to order'}
+          </button>
+        </div>
+        <ol id="order-guide" hidden={!open} className="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4 [&[hidden]]:hidden">
+          {steps.map((step, index) => (
+            <li key={step.text} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <span
+                aria-hidden="true"
+                className="flex size-22 shrink-0 items-center justify-center rounded-full bg-jasmine"
+              >
+                {step.icon}
+              </span>
+              <span className="max-w-[20ch] leading-snug">
+                <strong className="font-display text-xl text-kumkum">{index + 1}.</strong> {step.text}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }
