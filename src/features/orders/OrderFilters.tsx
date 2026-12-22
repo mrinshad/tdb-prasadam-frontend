@@ -64,7 +64,12 @@ export function OrderFilters({ query, filtered, setFilter, clearFilters }: Retur
           ))}
         </select>
       </div>
-      <button type="button" className="btn btn-secondary" aria-disabled={!filtered} onClick={clearFilters}>
+      <button
+        type="button"
+        aria-disabled={!filtered}
+        onClick={clearFilters}
+        className="btn btn-secondary aria-disabled:cursor-not-allowed aria-disabled:border-rule aria-disabled:text-soft"
+      >
         Clear filters
       </button>
     </section>
