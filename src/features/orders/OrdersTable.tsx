@@ -6,7 +6,7 @@ import { formatRupees } from '../../lib/money'
 const statusColour: Record<OrderStatus, string> = {
   Confirmed: 'text-leaf',
   Collected: 'text-soft',
-  Cancelled: 'text-laterite',
+  Cancelled: 'text-alert',
 }
 
 const columns = ['Order', 'Collection date', 'Devotee', 'Temple', 'Prasadam', 'Total', 'Status', 'Action']
@@ -19,7 +19,7 @@ export function OrdersTable({ orders, onCancel }: { orders: Order[]; onCancel: (
   return (
     <table role="table" aria-label="Orders" className="w-full text-left max-lg:block lg:text-base">
       <thead role="rowgroup" className="max-lg:sr-only">
-        <tr role="row" className="border-b-2 border-leaf">
+        <tr role="row" className="border-b-2 border-kumkum">
           {columns.map((column) => (
             <th key={column} role="columnheader" scope="col" className="py-3 pr-4 font-semibold last:pr-0">
               {column}
@@ -27,9 +27,9 @@ export function OrdersTable({ orders, onCancel }: { orders: Order[]; onCancel: (
           ))}
         </tr>
       </thead>
-      <tbody role="rowgroup" className="max-lg:block max-lg:border-t-2 max-lg:border-leaf">
+      <tbody role="rowgroup" className="max-lg:block max-lg:border-t-2 max-lg:border-kumkum">
         {orders.map((order) => (
-          <tr key={order.id} role="row" className="border-b border-rule align-top max-lg:block max-lg:py-4">
+          <tr key={order.id} role="row" className="border-b border-rule align-top transition-colors lg:hover:bg-sandal/50 max-lg:block max-lg:py-4">
             <Cell label="Order">
               <strong className="whitespace-nowrap">{order.id}</strong>
             </Cell>
@@ -55,14 +55,17 @@ export function OrdersTable({ orders, onCancel }: { orders: Order[]; onCancel: (
               <strong className="tabular-nums">{formatRupees(order.total)}</strong>
             </Cell>
             <Cell label="Status">
-              <strong className={statusColour[order.status]}>{order.status}</strong>
+              <strong className={`flex items-center gap-2 ${statusColour[order.status]}`}>
+                <span aria-hidden="true" className="size-2 rounded-full bg-current" />
+                {order.status}
+              </strong>
             </Cell>
             <td role="cell" className="max-lg:block max-lg:pt-3 lg:py-2">
               {order.status === 'Confirmed' && (
                 <button
                   type="button"
                   aria-label={`Cancel order ${order.id}`}
-                  className="btn border-[1.5px] border-laterite whitespace-nowrap text-laterite hover:bg-laterite-tint"
+                  className="btn px-3.5 whitespace-nowrap text-alert shadow-[inset_0_0_0_1.5px] shadow-alert hover:bg-alert-tint"
                   onClick={() => onCancel(order)}
                 >
                   Cancel order

@@ -1,7 +1,7 @@
 import type { SubmitEvent } from 'react'
 import { orderStatuses, type useOrderFilters } from './useOrderFilters'
 
-const label = 'mb-1 block font-semibold'
+const label = 'mb-1.5 block font-semibold'
 
 export function OrderFilters({ query, filtered, setFilter, clearFilters }: ReturnType<typeof useOrderFilters>) {
   function searchPhone(event: SubmitEvent<HTMLFormElement>) {
@@ -12,7 +12,7 @@ export function OrderFilters({ query, filtered, setFilter, clearFilters }: Retur
   return (
     <section
       aria-label="Find orders"
-      className="mt-6 grid items-end gap-x-6 gap-y-4 bg-sand p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[2fr_1fr_1fr_auto]"
+      className="mt-6 grid items-end gap-x-6 gap-y-4 rounded-3xl bg-sandal p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-[2fr_1fr_1fr_auto]"
     >
       <form onSubmit={searchPhone}>
         <label htmlFor="phone-search" className={label}>
@@ -68,7 +68,7 @@ export function OrderFilters({ query, filtered, setFilter, clearFilters }: Retur
         type="button"
         aria-disabled={!filtered}
         onClick={clearFilters}
-        className="btn btn-secondary aria-disabled:cursor-not-allowed aria-disabled:border-rule aria-disabled:text-soft"
+        className="btn btn-secondary aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-soft aria-disabled:shadow-none"
       >
         Clear filters
       </button>

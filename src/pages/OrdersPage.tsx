@@ -21,9 +21,9 @@ export function OrdersPage() {
   }, [message])
 
   return (
-    <>
+    <div className="wrap pt-6 sm:pt-10">
       <title>Counter staff orders | TDB Prasadam</title>
-      <h1 className="text-3xl sm:text-4xl">Counter staff: orders</h1>
+      <h1 className="text-4xl sm:text-5xl">Counter staff: orders</h1>
       <OrderFilters {...filters} />
 
       <p ref={results} role="status" tabIndex={-1} className="mt-5 font-semibold outline-none">
@@ -64,7 +64,7 @@ export function OrdersPage() {
           }}
         />
       )}
-    </>
+    </div>
   )
 }
 
@@ -82,7 +82,7 @@ function Pagination({ page, pageCount, onChange }: PaginationProps) {
         type="button"
         // aria-disabled keeps keyboard focus here on reaching the first or last page.
         aria-disabled={!available}
-        className="btn btn-secondary aria-disabled:cursor-not-allowed aria-disabled:border-rule aria-disabled:text-soft"
+        className="btn btn-secondary aria-disabled:cursor-not-allowed aria-disabled:text-soft aria-disabled:shadow-rule"
         onClick={() => available && onChange(target)}
       >
         {label}
