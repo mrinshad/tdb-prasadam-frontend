@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useCart } from '../features/cart/CartContext'
 import { TempleRoof } from './TempleRoof'
 
@@ -7,6 +8,17 @@ const navLink =
 
 export function Layout() {
   const { count } = useCart()
+  const { pathname } = useLocation()
+  const main = useRef<HTMLElement>(null)
+  const previousPath = useRef(pathname)
+
+  // Start each new page at the top, with focus moved past the header.
+  useEffect(() => {
+    if (previousPath.current === pathname) return
+    previousPath.current = pathname
+    window.scrollTo(0, 0)
+    main.current?.focus({ preventScroll: true })
+  }, [pathname])
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -32,7 +44,7 @@ export function Layout() {
         </div>
         <div className="kasavu" />
       </header>
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8">
+      <main ref={main} id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6 sm:py-8">
         <Outlet />
       </main>
       <footer className="border-t border-rule bg-sand">

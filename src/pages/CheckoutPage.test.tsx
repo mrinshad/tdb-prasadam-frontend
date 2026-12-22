@@ -87,7 +87,7 @@ test('shows a message on each invalid field and rejects past dates', async () =>
   await user.type(phone, '12345')
   await user.clear(date)
   await user.type(date, addDays(todayIst(), -1))
-  await user.click(screen.getByRole('button', { name: 'Check my details' }))
+  await user.click(screen.getByRole('button', { name: 'Place order' }))
 
   expect(name).toHaveFocus()
   expect(name).toHaveAccessibleDescription(/Enter the name/)
@@ -102,5 +102,5 @@ test('shows a message on each invalid field and rejects past dates', async () =>
   await user.clear(date)
   await user.type(date, todayIst())
   expect(name).toBeValid()
-  expect(screen.getByText('Your collection details are complete.')).toBeVisible()
+  expect(screen.queryByText(/date has passed/)).toBeNull()
 })

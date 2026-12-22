@@ -5,6 +5,7 @@ import { EmptyNotice, ErrorNotice } from '../components/Notice'
 import { useCart } from '../features/cart/CartContext'
 import { CartLines } from '../features/cart/CartLines'
 import { CollectionForm } from '../features/cart/CollectionForm'
+import { usePlaceOrder } from '../features/cart/usePlaceOrder'
 
 export function CheckoutPage() {
   const { cart } = useCart()
@@ -44,6 +45,7 @@ function Checkout({ templeId }: { templeId: string }) {
   const { clearCart } = useCart()
   const templesQuery = useTemples()
   const itemsQuery = useItems(templeId)
+  const { placeOrder, pending, error } = usePlaceOrder()
   const temple = templesQuery.data?.find((candidate) => candidate.id === templeId)
 
   if (templesQuery.data && !temple) {
@@ -82,7 +84,8 @@ function Checkout({ templeId }: { templeId: string }) {
     <>
       <p className="mt-1 text-soft">Collect from {temple.name}</p>
       <div className="mt-6 grid gap-x-14 gap-y-10 lg:grid-cols-[3fr_2fr]">
-        <section aria-labelledby="cart-heading">
+        {/* The order is already on its way, so the cart must not change under it. */}
+        <section aria-labelledby="cart-heading" inert={pending}>
           <h2 id="cart-heading" className="mb-3 text-2xl">
             Prasadam
           </h2>
@@ -95,7 +98,12 @@ function Checkout({ templeId }: { templeId: string }) {
           <h2 id="details-heading" className="mb-3 text-2xl">
             Collection details
           </h2>
-          <CollectionForm templeId={templeId} />
+          <CollectionForm
+            templeId={templeId}
+            pending={pending}
+            error={error}
+            onSubmit={(details) => placeOrder(details, itemsQuery.data)}
+          />
         </section>
       </div>
     </>
