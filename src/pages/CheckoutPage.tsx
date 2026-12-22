@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { useItems, useTemples } from '../api/queries'
 import { EmptyNotice, ErrorNotice } from '../components/Notice'
@@ -7,9 +8,21 @@ import { CollectionForm } from '../features/cart/CollectionForm'
 
 export function CheckoutPage() {
   const { cart } = useCart()
+  const heading = useRef<HTMLHeadingElement>(null)
+  const lineCount = cart.lines.length
+  const previousLineCount = useRef(lineCount)
+
+  // A removed line takes the focused button with it, so give focus a stable place.
+  useEffect(() => {
+    if (lineCount < previousLineCount.current) heading.current?.focus()
+    previousLineCount.current = lineCount
+  }, [lineCount])
+
   return (
     <>
-      <h1 className="text-3xl sm:text-4xl">Your cart</h1>
+      <h1 ref={heading} tabIndex={-1} className="text-3xl outline-none sm:text-4xl">
+        Your cart
+      </h1>
       {cart.lines.length === 0 ? <EmptyCart /> : <Checkout templeId={cart.templeId} />}
     </>
   )
