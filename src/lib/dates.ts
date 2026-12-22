@@ -32,3 +32,10 @@ const longDate = new Intl.DateTimeFormat('en-IN', { dateStyle: 'full', timeZone:
 export function formatDate(isoDate: string): string {
   return longDate.format(new Date(`${isoDate}T00:00:00Z`))
 }
+
+const shortDate = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' })
+
+/** For example "22 Dec 2026". */
+export function formatShortDate(isoDate: string): string {
+  return shortDate.format(new Date(`${isoDate}T00:00:00Z`))
+}
