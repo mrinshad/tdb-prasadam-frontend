@@ -4,13 +4,15 @@ import { useItems } from '../../api/queries'
 import type { Temple } from '../../api/types'
 import { EmptyNotice, ErrorNotice } from '../../components/Notice'
 import { CartBar } from '../cart/CartBar'
-import { ItemRow } from './ItemRow'
-import { templePhotos } from './templePhotos'
+import { ProductCard } from './ProductCard'
+import { useLanguage } from '../../lib/language'
+
+const grid = 'mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4'
 
 export function Catalogue({ temple }: { temple: Temple }) {
+  const { ml, t } = useLanguage()
   const [search, setSearch] = useState('')
   const itemsQuery = useItems(temple.id)
-  const photo = templePhotos[temple.id]
   const available = itemsQuery.data?.filter((item) => item.active) ?? []
   const term = search.trim().toLowerCase()
   const matches = available.filter(
@@ -18,40 +20,47 @@ export function Catalogue({ temple }: { temple: Temple }) {
   )
 
   return (
-    <section aria-labelledby="catalogue-heading">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b-2 border-leaf pb-4">
-        <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-end">
-          {photo && (
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              width={800}
-              height={450}
-              className="aspect-5/2 w-full rounded-sm object-cover sm:aspect-video sm:w-60"
-            />
-          )}
-          <div>
-            <h2 id="catalogue-heading" className="text-2xl">
-              Prasadam at {temple.place}
-            </h2>
-            <p className="text-soft">
-              {temple.name}, {temple.district}
-            </p>
-          </div>
+    <section
+      id="catalogue"
+      tabIndex={-1}
+      aria-labelledby="catalogue-heading"
+      className="scroll-mt-8 outline-none"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <div>
+          <h2 id="catalogue-heading" className="text-3xl sm:text-[2.75rem] sm:leading-tight">
+            {ml ? (
+              <>
+                <span className="text-lotus">{temple.placeMl}</span> പ്രസാദങ്ങൾ
+              </>
+            ) : (
+              <>
+                Prasadam at <span className="text-lotus">{temple.place}</span>
+              </>
+            )}
+          </h2>
+          <p className="mt-2 text-soft">
+            {t(temple.name)}, {t(temple.district)}
+          </p>
         </div>
-        <div className="w-full sm:w-72">
-          <label htmlFor="item-search" className="mb-1 block font-semibold">
-            Search prasadam
+        <div className="w-full sm:w-80">
+          <label htmlFor="item-search" className="mb-1.5 block font-semibold">
+            {t('Search prasadam')}
           </label>
           <div className="relative">
-            <Search aria-hidden="true" className="pointer-events-none absolute top-3 left-3 text-soft" />
+            <Search
+              aria-hidden="true"
+              size={22}
+              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-soft"
+            />
             <input
               id="item-search"
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               autoComplete="off"
-              className="field pl-11"
+              placeholder={t('English or മലയാളം')}
+              className="field rounded-full pl-12"
             />
           </div>
         </div>
@@ -59,30 +68,37 @@ export function Catalogue({ temple }: { temple: Temple }) {
 
       <p role="status" className="sr-only">
         {itemsQuery.isFetching
-          ? 'Loading prasadam'
-          : itemsQuery.isSuccess && `${matches.length} prasadam shown for ${temple.place}`}
+          ? t('Loading prasadam')
+          : itemsQuery.isSuccess &&
+            (ml
+              ? `${temple.placeMl}: ${matches.length} പ്രസാദങ്ങൾ`
+              : `${matches.length} prasadam shown for ${temple.place}`)}
       </p>
 
       {itemsQuery.isPending ? (
-        <LoadingRows />
+        <LoadingCards />
       ) : itemsQuery.isError ? (
-        <div className="mt-6">
+        <div className="mt-8">
           <ErrorNotice message={itemsQuery.error.message} onRetry={() => itemsQuery.refetch()} />
         </div>
       ) : available.length === 0 ? (
-        <EmptyNotice title="No prasadam is available here right now">
-          Please choose another temple.
-        </EmptyNotice>
+        <div className="mt-8">
+          <EmptyNotice title={t('No prasadam is available here right now')}>
+            {t('Please choose another temple.')}
+          </EmptyNotice>
+        </div>
       ) : matches.length === 0 ? (
-        <EmptyNotice title={`Nothing matches “${search.trim()}”`}>
-          <button type="button" className="btn btn-secondary mt-2" onClick={() => setSearch('')}>
-            Show all prasadam
-          </button>
-        </EmptyNotice>
+        <div className="mt-8">
+          <EmptyNotice title={ml ? `“${search.trim()}” കണ്ടെത്തിയില്ല` : `Nothing matches “${search.trim()}”`}>
+            <button type="button" className="btn btn-outline mt-3" onClick={() => setSearch('')}>
+              {t('Show all prasadam')}
+            </button>
+          </EmptyNotice>
+        </div>
       ) : (
-        <ul className="gap-x-12 lg:grid lg:grid-cols-2">
+        <ul className={grid}>
           {matches.map((item) => (
-            <ItemRow key={item.id} item={item} />
+            <ProductCard key={item.id} item={item} />
           ))}
         </ul>
       )}
@@ -91,15 +107,15 @@ export function Catalogue({ temple }: { temple: Temple }) {
   )
 }
 
-function LoadingRows() {
+function LoadingCards() {
   return (
-    <div aria-hidden="true" className="animate-pulse gap-x-12 lg:grid lg:grid-cols-2">
-      {Array.from({ length: 6 }, (_, index) => (
-        <div key={index} className="flex gap-4 border-b border-rule py-4">
-          <div className="size-18 shrink-0 rounded-full bg-sand" />
-          <div className="flex-1 space-y-3 pt-1">
-            <div className="h-5 w-1/2 bg-sand" />
-            <div className="h-4 w-1/3 bg-sand" />
+    <div aria-hidden="true" className={`${grid} animate-pulse`}>
+      {Array.from({ length: 8 }, (_, index) => (
+        <div key={index} className="overflow-hidden rounded-2xl border border-rule">
+          <div className="aspect-5/4 bg-stone" />
+          <div className="h-56 space-y-4 p-5">
+            <div className="h-5 w-3/4 rounded-lg bg-stone" />
+            <div className="h-5 w-1/2 rounded-lg bg-stone" />
           </div>
         </div>
       ))}

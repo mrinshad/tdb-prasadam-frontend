@@ -26,16 +26,18 @@ export function isCalendarDate(value: string): boolean {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value)
 }
 
+const longDateMl = new Intl.DateTimeFormat('ml-IN', { dateStyle: 'full', timeZone: 'UTC' })
 const longDate = new Intl.DateTimeFormat('en-IN', { dateStyle: 'full', timeZone: 'UTC' })
 
 /** For example "Tuesday, 22 December 2026". */
-export function formatDate(isoDate: string): string {
-  return longDate.format(new Date(`${isoDate}T00:00:00Z`))
+export function formatDate(isoDate: string, ml = false): string {
+  return (ml ? longDateMl : longDate).format(new Date(`${isoDate}T00:00:00Z`))
 }
 
+const shortDateMl = new Intl.DateTimeFormat('ml-IN', { dateStyle: 'medium', timeZone: 'UTC' })
 const shortDate = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' })
 
 /** For example "22 Dec 2026". */
-export function formatShortDate(isoDate: string): string {
-  return shortDate.format(new Date(`${isoDate}T00:00:00Z`))
+export function formatShortDate(isoDate: string, ml = false): string {
+  return (ml ? shortDateMl : shortDate).format(new Date(`${isoDate}T00:00:00Z`))
 }
