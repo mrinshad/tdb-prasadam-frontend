@@ -121,7 +121,7 @@ const messages: Record<string, string> = {
   'There are no orders yet': 'ഇതുവരെ ഓർഡറുകളില്ല',
   'Check the number and date, or clear the filters to see every order.': 'നമ്പറും തീയതിയും പരിശോധിക്കുക. എല്ലാ ഓർഡറുകൾക്കും ഫിൽട്ടറുകൾ നീക്കുക.',
   'Find orders': 'ഓർഡറുകൾ കണ്ടെത്തുക',
-  'All or part of it': 'ഏതാനും അക്കങ്ങൾ',
+  'All or part of it': 'നമ്പർ',
   Search: 'തിരയുക',
   Status: 'നില',
   'All statuses': 'എല്ലാ നിലകളും',
