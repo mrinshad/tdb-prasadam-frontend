@@ -1,0 +1,69 @@
+import { screen, within } from '@testing-library/react'
+import { expect, test } from 'vitest'
+import { configureMockApi, failNextCalls } from '../api/mockApi'
+import { renderApp } from '../test/renderApp'
+
+const item = (name: string) => screen.queryByRole('heading', { level: 3, name })
+
+test('selecting a temple shows its own prasadam and is remembered', async () => {
+  const { user, unmount } = renderApp()
+  await screen.findByRole('heading', { name: 'Prasadam at Sabarimala' })
+  expect(await screen.findByRole('heading', { name: 'Aravana' })).toBeVisible()
+  expect(item('Palpayasam')).toBeNull()
+
+  await user.click(screen.getByRole('radio', { name: /Vaikom/ }))
+  expect(await screen.findByRole('heading', { name: 'Palpayasam' })).toBeVisible()
+  expect(item('Aravana')).toBeNull()
+
+  unmount()
+  renderApp()
+  expect(await screen.findByRole('heading', { name: 'Prasadam at Vaikom' })).toBeVisible()
+})
+
+test('searching is case-insensitive and can be cleared when nothing matches', async () => {
+  const { user } = renderApp()
+  await screen.findByRole('heading', { name: 'Aravana' })
+  const search = screen.getByLabelText('Search prasadam')
+
+  await user.type(search, 'ARA')
+  expect(item('Aravana')).toBeVisible()
+  expect(item('Appam')).toBeNull()
+
+  await user.type(search, 'xyz')
+  expect(screen.getByText('Nothing matches “ARAxyz”')).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Show all prasadam' }))
+  expect(item('Appam')).toBeVisible()
+})
+
+test('hides inactive items and keeps out-of-stock items visible', async () => {
+  renderApp()
+  const laddu = await screen.findByRole('heading', { name: 'Laddu' })
+  expect(within(laddu.closest('li')!).getByText('Out of stock')).toBeVisible()
+  expect(screen.getByText('Only 4 left')).toBeVisible()
+  expect(item('Modakam')).toBeNull()
+})
+
+test('a failed load shows an error and recovers on retry', async () => {
+  const { user } = renderApp()
+  await screen.findByRole('heading', { name: 'Aravana' })
+
+  failNextCalls()
+  await user.click(screen.getByRole('radio', { name: /Vaikom/ }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('could not reach')
+
+  configureMockApi({ minLatencyMs: 50, maxLatencyMs: 50 })
+  await user.click(screen.getByRole('button', { name: 'Try again' }))
+  expect(screen.getByRole('status')).toHaveTextContent('Loading prasadam')
+  expect(screen.queryByRole('alert')).toBeNull()
+  expect(await screen.findByRole('heading', { name: 'Palpayasam' })).toBeVisible()
+})
+
+test('the ordering guide stays hidden once dismissed and can be reopened', async () => {
+  const { user, unmount } = renderApp()
+  await user.click(screen.getByRole('button', { name: 'Hide how to order' }))
+  unmount()
+  renderApp()
+  expect(screen.getByText('Select your prasadam')).not.toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'How to order' }))
+  expect(screen.getByText('Select your prasadam')).toBeVisible()
+})
