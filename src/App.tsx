@@ -5,6 +5,7 @@ import { CataloguePage } from './pages/CataloguePage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { ConfirmationPage } from './pages/ConfirmationPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { OrdersPage } from './pages/OrdersPage'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route index element={<CataloguePage />} />
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="confirmation" element={<ConfirmationPage />} />
+          <Route path="orders" element={<OrdersPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

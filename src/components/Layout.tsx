@@ -4,7 +4,7 @@ import { useCart } from '../features/cart/CartContext'
 import { TempleRoof } from './TempleRoof'
 
 const navLink =
-  'flex min-h-12 items-center border-b-4 border-transparent px-1 pt-1 font-semibold hover:border-brass-light/50 aria-[current=page]:border-brass-light'
+  'flex min-h-12 items-center border-b-4 border-transparent pt-1 font-semibold hover:border-brass-light/50 aria-[current=page]:border-brass-light'
 
 export function Layout() {
   const { count } = useCart()
@@ -33,12 +33,16 @@ export function Layout() {
             <TempleRoof className="h-11 w-auto text-brass-light" />
             <span className="text-2xl leading-tight font-bold [font-stretch:115%]">TDB Prasadam</span>
           </Link>
-          <nav aria-label="Main" className="flex flex-wrap gap-x-6">
+          <nav aria-label="Main" className="flex flex-wrap gap-x-2.5 max-sm:text-base sm:gap-x-6">
             <NavLink to="/" end className={navLink}>
               Order prasadam
             </NavLink>
             <NavLink to="/checkout" className={navLink}>
               My cart{count > 0 && ` (${count})`}
+            </NavLink>
+            <span aria-hidden="true" className="my-3 border-l border-white/40" />
+            <NavLink to="/orders" className={navLink}>
+              Counter staff
             </NavLink>
           </nav>
         </div>
