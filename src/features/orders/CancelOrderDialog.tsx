@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { cancelOrder } from '../../api/mockApi'
 import { ApiError, type Order, type OrdersPage } from '../../api/types'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
+import { useLanguage } from '../../lib/language'
 
 interface Props {
   order: Order
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function CancelOrderDialog({ order, onClose, onCancelled }: Props) {
+  const { ml, t } = useLanguage()
   const queryClient = useQueryClient()
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string>()
@@ -38,15 +40,17 @@ export function CancelOrderDialog({ order, onClose, onCancelled }: Props) {
 
   return (
     <ConfirmDialog
-      title={`Cancel order ${order.id}?`}
-      confirmLabel={pending ? 'Cancelling…' : error ? 'Try again' : 'Yes, cancel order'}
-      cancelLabel="Keep order"
+      title={ml ? `${order.id} ഓർഡർ റദ്ദാക്കണോ?` : `Cancel order ${order.id}?`}
+      confirmLabel={t(pending ? 'Cancelling…' : error ? 'Try again' : 'Yes, cancel order')}
+      cancelLabel={t('Keep order')}
       pending={pending}
-      error={error}
+      error={error && t(error)}
       onConfirm={confirm}
       onCancel={onClose}
     >
-      This order is for {order.devoteeName}. The prasadam goes back into stock, and this cannot be undone.
+      {ml
+        ? `${order.devoteeName} എന്ന പേരിലുള്ള ഓർഡറാണിത്. പ്രസാദം സ്റ്റോക്കിലേക്ക് തിരികെ ചേർക്കും. റദ്ദാക്കിയാൽ തിരിച്ചെടുക്കാനാകില്ല.`
+        : `This order is for ${order.devoteeName}. The prasadam goes back into stock, and this cannot be undone.`}
     </ConfirmDialog>
   )
 }

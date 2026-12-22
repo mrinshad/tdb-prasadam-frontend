@@ -8,6 +8,7 @@ import {
   type CollectionDetails,
   type CollectionErrors,
 } from '../../lib/validation'
+import { useLanguage } from '../../lib/language'
 
 interface Props {
   templeId: string
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function CollectionForm({ templeId, pending, error, summary, onSubmit }: Props) {
+  const { ml, t } = useLanguage()
   const countersQuery = useCounters(templeId)
   const form = useRef<HTMLFormElement>(null)
   const submitButton = useRef<HTMLButtonElement>(null)
@@ -91,7 +93,7 @@ export function CollectionForm({ templeId, pending, error, summary, onSubmit }: 
           {countersQuery.isError ? (
             <div className="sm:col-span-2">
               <ErrorNotice
-                message={`Collection counters did not load. ${countersQuery.error.message}`}
+                message={`${t('Collection counters did not load.')} ${t(countersQuery.error.message)}`}
                 onRetry={() => countersQuery.refetch()}
               />
             </div>
@@ -108,11 +110,11 @@ export function CollectionForm({ templeId, pending, error, summary, onSubmit }: 
                 className="field select-field"
               >
                 <option value="">
-                  {countersQuery.isPending ? 'Loading counters…' : 'Choose a counter'}
+                  {t(countersQuery.isPending ? 'Loading counters…' : 'Choose a counter')}
                 </option>
                 {countersQuery.data?.map((counter) => (
                   <option key={counter.id} value={counter.id}>
-                    {counter.name}
+                    {t(counter.name)}
                   </option>
                 ))}
               </select>
@@ -123,7 +125,7 @@ export function CollectionForm({ templeId, pending, error, summary, onSubmit }: 
             label="Collection date"
             hint={
               isCalendarDate(details.collectionDate)
-                ? formatDate(details.collectionDate)
+                ? formatDate(details.collectionDate, ml)
                 : 'The day you will visit.'
             }
             error={errors.collectionDate}
@@ -137,13 +139,13 @@ export function CollectionForm({ templeId, pending, error, summary, onSubmit }: 
         className="rounded-2xl bg-stone p-6 sm:p-8 lg:sticky lg:top-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
       >
         <h2 id="summary-heading" className="text-2xl">
-          Order summary
+          {t('Order summary')}
         </h2>
         {summary}
         {error && !pending && (
           <p role="alert" className="mt-5 flex gap-2.5 rounded-2xl bg-alert-tint p-4 font-semibold text-alert">
             <CircleAlert aria-hidden="true" className="shrink-0" />
-            <span>{error} Your cart and details are still here.</span>
+            <span>{t(error)} {t('Your cart and details are still here.')}</span>
           </p>
         )}
         <button
@@ -152,11 +154,11 @@ export function CollectionForm({ templeId, pending, error, summary, onSubmit }: 
           disabled={pending}
           className="btn btn-primary mt-5 min-h-14 w-full text-lg disabled:opacity-70"
         >
-          {pending ? 'Placing your order…' : error ? 'Try again' : 'Place order'}
+          {t(pending ? 'Placing your order…' : error ? 'Try again' : 'Place order')}
         </button>
-        <p className="mt-4 text-base text-soft">No payment is taken on this website.</p>
+        <p className="mt-4 text-base text-soft">{t('No payment is taken on this website.')}</p>
         <p role="status" className="sr-only">
-          {pending && 'Placing your order'}
+          {pending && t('Placing your order…')}
         </p>
       </section>
     </form>
@@ -164,9 +166,10 @@ export function CollectionForm({ templeId, pending, error, summary, onSubmit }: 
 }
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
+  const { t } = useLanguage()
   return (
     <fieldset className="min-w-0 rounded-2xl border border-rule bg-white p-5 sm:p-7">
-      <legend className="float-left mb-5 w-full text-2xl font-bold tracking-[-0.03em]">{title}</legend>
+      <legend className="float-left mb-5 w-full text-2xl font-bold tracking-[-0.03em]">{t(title)}</legend>
       <div className="clear-both grid items-start gap-x-6 gap-y-5 sm:grid-cols-2">{children}</div>
     </fieldset>
   )
@@ -181,18 +184,19 @@ interface FieldProps {
 }
 
 function Field({ name, label, hint, error, children }: FieldProps) {
+  const { t } = useLanguage()
   return (
     <div>
       <label htmlFor={name} className="block font-semibold">
-        {label}
+        {t(label)}
       </label>
       <p id={`${name}-hint`} className="text-base text-soft">
-        {hint}
+        {t(hint)}
       </p>
       <div className="mt-2">{children}</div>
       {error && (
         <p id={`${name}-error`} className="mt-2 font-semibold text-alert">
-          {error}
+          {t(error)}
         </p>
       )}
     </div>

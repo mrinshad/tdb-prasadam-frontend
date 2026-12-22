@@ -65,7 +65,7 @@
     letter-spacing: -0.03em;
   }
 
-  [lang='ml'] {
+  [lang='ml']:not(html) {
     font-family: var(--font-malayalam);
     letter-spacing: 0;
   }
@@ -87,6 +87,12 @@
   .on-plum :focus-visible {
     outline-color: var(--color-marigold);
   }
+}
+
+/* Malayalam letters are taller and join together, so they need open lines and no tightening. */
+html[lang='ml'] :is(h1, h2, h3, legend, .tracking-tight) {
+  letter-spacing: 0;
+  line-height: 1.35;
 }
 
 /* The content column inside the white sheet. */

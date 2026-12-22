@@ -4,14 +4,16 @@ import type { Item } from '../../api/types'
 import { formatRupees } from '../../lib/money'
 import { priceCart } from './cart'
 import { useCart } from './CartContext'
+import { useLanguage } from '../../lib/language'
 
 /** Cart quantity and total, kept in view while browsing. */
 export function CartBar({ items }: { items: Item[] }) {
+  const { ml, t } = useLanguage()
   const { cart, count } = useCart()
   if (count === 0) return null
   return (
     <section
-      aria-label="Your cart"
+      aria-label={t('Your cart')}
       className="on-plum sticky bottom-3 z-10 -mx-2 mt-8 flex items-center justify-between gap-3 rounded-full bg-plum p-2 pl-5 text-white shadow-lift sm:bottom-6 sm:mx-auto sm:max-w-xl sm:pl-6"
     >
       <p aria-live="polite" className="flex items-center gap-3 leading-tight">
@@ -21,12 +23,12 @@ export function CartBar({ items }: { items: Item[] }) {
             {formatRupees(priceCart(cart.lines, items).total)}
           </strong>
           <span className="text-base text-white/75">
-            {count} {count === 1 ? 'item' : 'items'}
+            {ml ? `${count} എണ്ണം` : `${count} ${count === 1 ? 'item' : 'items'}`}
           </span>
         </span>
       </p>
       <Link to="/checkout" className="btn bg-white px-5 whitespace-nowrap text-ink hover:bg-stone">
-        View cart and order
+        {t('View cart and order')}
         <ArrowRight aria-hidden="true" size={20} className="max-sm:hidden" />
       </Link>
     </section>

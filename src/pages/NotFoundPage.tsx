@@ -1,14 +1,16 @@
 import { Link } from 'react-router'
 import { PageIntro } from '../components/PageIntro'
+import { useLanguage } from '../lib/language'
 
 export function NotFoundPage() {
+  const { t } = useLanguage()
   return (
     <>
-      <title>Page not found | TDB Prasadam</title>
-      <PageIntro title="This page does not exist">
-        <p>The link may be old or mistyped.</p>
+      <title>{`${t('Page not found')} | TDB Prasadam`}</title>
+      <PageIntro title={t('This page does not exist')}>
+        <p>{t('The link may be old or mistyped.')}</p>
         <Link to="/" className="btn btn-primary mt-6">
-          Go to prasadam list
+          {t('Go to prasadam list')}
         </Link>
       </PageIntro>
     </>

@@ -7,8 +7,10 @@ import { Hero } from '../features/catalogue/Hero'
 import { OrderGuide } from '../features/catalogue/OrderGuide'
 import { LoadingTemples, TemplePicker } from '../features/catalogue/TemplePicker'
 import { useTemple } from '../features/catalogue/useTemple'
+import { useLanguage } from '../lib/language'
 
 export function CataloguePage() {
+  const { ml, t } = useLanguage()
   const { templesQuery, temples, temple, selectTemple } = useTemple()
   const { count, clearCart } = useCart()
   const [requestedId, setRequestedId] = useState<string | null>(null)
@@ -16,7 +18,7 @@ export function CataloguePage() {
 
   return (
     <>
-      <title>Order prasadam | TDB Prasadam</title>
+      <title>{`${t('Order prasadam')} | TDB Prasadam`}</title>
       <Hero />
       <div className="column mt-14 space-y-16 sm:mt-20 sm:space-y-24">
         <div id="temples" tabIndex={-1} className="scroll-mt-8 outline-none">
@@ -37,9 +39,9 @@ export function CataloguePage() {
       </div>
       {temple && requested && (
         <ConfirmDialog
-          title={`Change to ${requested.place}?`}
-          confirmLabel="Empty cart and change"
-          cancelLabel={`Stay with ${temple.place}`}
+          title={ml ? `${requested.placeMl} തിരഞ്ഞെടുക്കണോ?` : `Change to ${requested.place}?`}
+          confirmLabel={t('Empty cart and change')}
+          cancelLabel={ml ? `${temple.placeMl} തന്നെ മതി` : `Stay with ${temple.place}`}
           onCancel={() => setRequestedId(null)}
           onConfirm={() => {
             clearCart()
@@ -47,7 +49,9 @@ export function CataloguePage() {
             setRequestedId(null)
           }}
         >
-          Each order is for one temple. Your cart from {temple.place} will be emptied.
+          {ml
+            ? `ഒരു ഓർഡറിൽ ഒരു ക്ഷേത്രം മാത്രം. ${temple.placeMl} കാർട്ട് ഒഴിയും.`
+            : `Each order is for one temple. Your cart from ${temple.place} will be emptied.`}
         </ConfirmDialog>
       )}
     </>

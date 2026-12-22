@@ -8,46 +8,51 @@ import { CancelOrderDialog } from '../features/orders/CancelOrderDialog'
 import { OrderFilters } from '../features/orders/OrderFilters'
 import { OrdersTable } from '../features/orders/OrdersTable'
 import { useOrderFilters } from '../features/orders/useOrderFilters'
+import { useLanguage } from '../lib/language'
 
 export function OrdersPage() {
+  const { ml, t } = useLanguage()
   const filters = useOrderFilters()
   const ordersQuery = useOrders(filters.query)
   const [toCancel, setToCancel] = useState<Order>()
-  const [message, setMessage] = useState('')
+  const [cancelledId, setCancelledId] = useState('')
   const results = useRef<HTMLParagraphElement>(null)
   const { data } = ordersQuery
 
   // The button that opened the dialog is gone once its order is cancelled.
   useEffect(() => {
-    if (message) results.current?.focus()
-  }, [message])
+    if (cancelledId) results.current?.focus()
+  }, [cancelledId])
 
   return (
     <>
-      <title>Counter staff orders | TDB Prasadam</title>
-      <PageIntro title="Counter orders">
-        For counter staff. Find an order by mobile number, date or status.
+      <title>{`${t('Counter staff orders')} | TDB Prasadam`}</title>
+      <PageIntro title={t('Counter orders')}>
+        {t('For counter staff. Find an order by mobile number, date or status.')}
       </PageIntro>
       <div className="column mt-8">
         <OrderFilters {...filters} />
 
       <p ref={results} role="status" tabIndex={-1} className="mt-7 mb-4 text-lg font-semibold outline-none">
-        {message && (
+        {cancelledId && (
           <span className="mb-4 flex items-center gap-2.5 rounded-2xl bg-leaf-tint px-5 py-3.5 text-leaf">
             <CircleCheck aria-hidden="true" className="shrink-0" />
-            <span>{message}</span>
+            <span>{ml ? `${cancelledId} ഓർഡർ റദ്ദാക്കി.` : `Order ${cancelledId} is cancelled.`}</span>
           </span>
         )}
         {ordersQuery.isFetching
-          ? 'Loading orders…'
-          : data && `${data.total} ${data.total === 1 ? 'order' : 'orders'} found`}
+          ? t('Loading orders…')
+          : data &&
+            (ml
+              ? `${data.total} ഓർഡറുകൾ കണ്ടെത്തി`
+              : `${data.total} ${data.total === 1 ? 'order' : 'orders'} found`)}
       </p>
 
       {data ? (
         <div className={ordersQuery.isPlaceholderData ? 'opacity-60' : ''}>
           {data.total === 0 ? (
-            <EmptyNotice title={filters.filtered ? 'No orders match these filters' : 'There are no orders yet'}>
-              {filters.filtered && 'Check the number and date, or clear the filters to see every order.'}
+            <EmptyNotice title={t(filters.filtered ? 'No orders match these filters' : 'There are no orders yet')}>
+              {filters.filtered && t('Check the number and date, or clear the filters to see every order.')}
             </EmptyNotice>
           ) : (
             <OrdersTable orders={data.orders} onCancel={setToCancel} />
@@ -75,7 +80,7 @@ export function OrdersPage() {
           onClose={() => setToCancel(undefined)}
           onCancelled={(order) => {
             setToCancel(undefined)
-            setMessage(`Order ${order.id} is cancelled.`)
+            setCancelledId(order.id)
           }}
         />
       )}
@@ -90,6 +95,7 @@ interface PaginationProps {
 }
 
 function Pagination({ page, pageCount, onChange }: PaginationProps) {
+  const { ml, t } = useLanguage()
   const step = (label: 'Previous' | 'Next', target: number) => {
     const available = target >= 1 && target <= pageCount
     return (
@@ -101,16 +107,16 @@ function Pagination({ page, pageCount, onChange }: PaginationProps) {
         onClick={() => available && onChange(target)}
       >
         {label === 'Previous' && <ArrowLeft aria-hidden="true" size={20} />}
-        {label}
+        {t(label)}
         {label === 'Next' && <ArrowRight aria-hidden="true" size={20} />}
       </button>
     )
   }
   return (
-    <nav aria-label="Order pages" className="mt-8 flex flex-wrap items-center justify-between gap-3 sm:justify-center sm:gap-6">
+    <nav aria-label={t('Order pages')} className="mt-8 flex flex-wrap items-center justify-between gap-3 sm:justify-center sm:gap-6">
       {step('Previous', page - 1)}
       <span className="font-semibold">
-        Page {page} of {pageCount}
+        {ml ? `പേജ് ${page} / ${pageCount}` : `Page ${page} of ${pageCount}`}
       </span>
       {step('Next', page + 1)}
     </nav>

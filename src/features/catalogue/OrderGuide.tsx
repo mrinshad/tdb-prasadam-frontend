@@ -1,8 +1,9 @@
 import { ArrowUp, CircleHelp, X } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import laddu from '../../assets/prasadam/laddu.webp'
 import { readStorage, writeStorage } from '../../lib/storage'
+import { useLanguage } from '../../lib/language'
 
 const STORAGE_KEY = 'prasadam.guideHidden'
 
@@ -17,7 +18,9 @@ const steps = [
 ]
 
 export function OrderGuide() {
+  const { t } = useLanguage()
   const { hash, key } = useLocation()
+  const navigate = useNavigate()
   const [open, setOpen] = useState(() => readStorage(STORAGE_KEY) !== 'true')
   const [openedFor, setOpenedFor] = useState('')
 
@@ -30,13 +33,15 @@ export function OrderGuide() {
   function toggle() {
     setOpen(!open)
     writeStorage(STORAGE_KEY, String(open))
+    // Otherwise a refresh would open the guide again.
+    if (open && hash) navigate({ hash: '' }, { replace: true })
   }
 
   return (
     <section
       id="how-to-order"
       tabIndex={-1}
-      aria-label="How to order"
+      aria-label={t('How to order')}
       className={`relative scroll-mt-8 overflow-clip rounded-3xl outline-none ${open ? 'on-plum bg-plum text-white' : 'bg-stone'}`}
     >
       <div
@@ -46,7 +51,7 @@ export function OrderGuide() {
             : 'flex flex-wrap items-center justify-between gap-3 px-6 py-5 sm:px-8'
         }
       >
-        {!open && <p className="text-xl font-bold tracking-tight">Need help with your order?</p>}
+        {!open && <p className="text-xl font-bold tracking-tight">{t('Need help with your order?')}</p>}
         <button
           type="button"
           aria-expanded={open}
@@ -55,7 +60,7 @@ export function OrderGuide() {
           className={`btn px-4 ${open ? 'text-base text-white/80 hover:bg-white/10' : 'btn-outline'}`}
         >
           {open ? <X aria-hidden="true" size={20} /> : <CircleHelp aria-hidden="true" size={20} />}
-          {open ? 'Hide how to order' : 'How to order'}
+          {t(open ? 'Hide how to order' : 'How to order')}
         </button>
       </div>
       <div
@@ -65,13 +70,13 @@ export function OrderGuide() {
       >
         <div className="flex flex-col">
           <h2 className="text-3xl sm:text-[2.75rem]">
-            First time ordering? <span className="block text-marigold">Four small steps</span>
+            {t('First time ordering?')} <span className="block text-marigold">{t('Four small steps')}</span>
           </h2>
           <p className="mt-4 max-w-[36ch] text-lg text-white/75">
-            Take your time. You can change your cart at any point before you place the order.
+            {t('Take your time. You can change your cart at any point before you place the order.')}
           </p>
           <Link to="/#temples" className="btn mt-6 self-start bg-white text-ink hover:bg-stone">
-            Start with your temple
+            {t('Start with your temple')}
             <ArrowUp aria-hidden="true" size={20} />
           </Link>
           <img
@@ -93,8 +98,8 @@ export function OrderGuide() {
                 {index + 1}
               </span>
               <div>
-                <h3 className="text-xl tracking-tight">{step.title}</h3>
-                <p className="mt-1 text-white/75">{step.detail}</p>
+                <h3 className="text-xl tracking-tight">{t(step.title)}</h3>
+                <p className="mt-1 text-white/75">{t(step.detail)}</p>
               </div>
             </li>
           ))}

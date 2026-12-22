@@ -5,10 +5,12 @@ import type { Temple } from '../../api/types'
 import { EmptyNotice, ErrorNotice } from '../../components/Notice'
 import { CartBar } from '../cart/CartBar'
 import { ProductCard } from './ProductCard'
+import { useLanguage } from '../../lib/language'
 
 const grid = 'mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4'
 
 export function Catalogue({ temple }: { temple: Temple }) {
+  const { ml, t } = useLanguage()
   const [search, setSearch] = useState('')
   const itemsQuery = useItems(temple.id)
   const available = itemsQuery.data?.filter((item) => item.active) ?? []
@@ -27,15 +29,23 @@ export function Catalogue({ temple }: { temple: Temple }) {
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
         <div>
           <h2 id="catalogue-heading" className="text-3xl sm:text-[2.75rem] sm:leading-tight">
-            Prasadam at <span className="text-lotus">{temple.place}</span>
+            {ml ? (
+              <>
+                <span className="text-lotus">{temple.placeMl}</span> പ്രസാദങ്ങൾ
+              </>
+            ) : (
+              <>
+                Prasadam at <span className="text-lotus">{temple.place}</span>
+              </>
+            )}
           </h2>
           <p className="mt-2 text-soft">
-            {temple.name}, {temple.district}
+            {t(temple.name)}, {t(temple.district)}
           </p>
         </div>
         <div className="w-full sm:w-80">
           <label htmlFor="item-search" className="mb-1.5 block font-semibold">
-            Search prasadam
+            {t('Search prasadam')}
           </label>
           <div className="relative">
             <Search
@@ -49,7 +59,7 @@ export function Catalogue({ temple }: { temple: Temple }) {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               autoComplete="off"
-              placeholder="English or മലയാളം"
+              placeholder={t('English or മലയാളം')}
               className="field rounded-full pl-12"
             />
           </div>
@@ -58,8 +68,11 @@ export function Catalogue({ temple }: { temple: Temple }) {
 
       <p role="status" className="sr-only">
         {itemsQuery.isFetching
-          ? 'Loading prasadam'
-          : itemsQuery.isSuccess && `${matches.length} prasadam shown for ${temple.place}`}
+          ? t('Loading prasadam')
+          : itemsQuery.isSuccess &&
+            (ml
+              ? `${temple.placeMl}: ${matches.length} പ്രസാദങ്ങൾ`
+              : `${matches.length} prasadam shown for ${temple.place}`)}
       </p>
 
       {itemsQuery.isPending ? (
@@ -70,15 +83,15 @@ export function Catalogue({ temple }: { temple: Temple }) {
         </div>
       ) : available.length === 0 ? (
         <div className="mt-8">
-          <EmptyNotice title="No prasadam is available here right now">
-            Please choose another temple.
+          <EmptyNotice title={t('No prasadam is available here right now')}>
+            {t('Please choose another temple.')}
           </EmptyNotice>
         </div>
       ) : matches.length === 0 ? (
         <div className="mt-8">
-          <EmptyNotice title={`Nothing matches “${search.trim()}”`}>
+          <EmptyNotice title={ml ? `“${search.trim()}” കണ്ടെത്തിയില്ല` : `Nothing matches “${search.trim()}”`}>
             <button type="button" className="btn btn-outline mt-3" onClick={() => setSearch('')}>
-              Show all prasadam
+              {t('Show all prasadam')}
             </button>
           </EmptyNotice>
         </div>

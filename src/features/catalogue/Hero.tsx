@@ -2,6 +2,7 @@ import { ArrowDown, CalendarDays, CircleHelp, Landmark, PackageCheck, Store } fr
 import { Link } from 'react-router'
 import uruli from '../../assets/hero/uruli.webp'
 import { petal } from '../../components/LotusMark'
+import { useLanguage } from '../../lib/language'
 
 const facts = [
   { icon: Landmark, text: 'Five Kerala temples' },
@@ -11,23 +12,38 @@ const facts = [
 ]
 
 export function Hero() {
+  const { ml, t } = useLanguage()
   return (
     <section className="column relative -mt-20 overflow-clip rounded-b-3xl bg-stone pt-24 pb-9 lg:grid lg:min-h-[43rem] lg:grid-cols-[minmax(0,29rem)_1fr] xl:grid-cols-[minmax(0,34rem)_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-6 lg:pt-20 lg:pb-12">
       <div className="lg:self-center">
-        <h1 className="text-[2.625rem] leading-[1.04] sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem]">
-          Order prasadam <span className="block text-lotus">before you reach</span> the temple
+        <h1
+          className={
+            ml
+              ? 'text-[2.125rem] sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem]'
+              : 'text-[2.625rem] leading-[1.04] sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem]'
+          }
+        >
+          {ml ? (
+            <>
+              ക്ഷേത്രത്തിൽ <span className="block text-lotus">എത്തും മുമ്പേ</span> പ്രസാദം ബുക്ക് ചെയ്യൂ
+            </>
+          ) : (
+            <>
+              Order prasadam <span className="block text-lotus">before you reach</span> the temple
+            </>
+          )}
         </h1>
         <p className="mt-5 max-w-[28rem] text-lg text-soft">
-          Choose a temple, pick your prasadam and a collection date, then collect it at the temple counter.
+          {t('Choose a temple, pick your prasadam and a collection date, then collect it at the temple counter.')}
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1">
           <Link to="/#temples" className="btn btn-primary min-h-14 px-7 text-lg">
-            Choose your temple
+            {t('Choose your temple')}
             <ArrowDown aria-hidden="true" size={20} />
           </Link>
           <Link to="/#how-to-order" className="btn min-h-14 px-4 hover:text-lotus">
             <CircleHelp aria-hidden="true" size={22} />
-            How to order
+            {t('How to order')}
           </Link>
         </div>
       </div>
@@ -39,7 +55,7 @@ export function Hero() {
             className="flex items-center gap-3 text-base leading-snug lg:flex-col lg:items-start lg:gap-2.5"
           >
             <Icon aria-hidden="true" size={26} strokeWidth={1.6} className="shrink-0 text-lotus" />
-            {text}
+            {t(text)}
           </li>
         ))}
       </ul>

@@ -10,11 +10,13 @@ import { CartLines } from '../features/cart/CartLines'
 import { CollectionForm } from '../features/cart/CollectionForm'
 import { usePlaceOrder } from '../features/cart/usePlaceOrder'
 import { formatRupees } from '../lib/money'
+import { useLanguage } from '../lib/language'
 
 /** Cart and details on the left, the order summary beside them on wide screens. */
 const grid = 'grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-x-8'
 
 export function CheckoutPage() {
+  const { t } = useLanguage()
   const { cart } = useCart()
   const heading = useRef<HTMLHeadingElement>(null)
   const lineCount = cart.lines.length
@@ -28,13 +30,13 @@ export function CheckoutPage() {
 
   return (
     <>
-      <title>My cart | TDB Prasadam</title>
+      <title>{`${t('My cart')} | TDB Prasadam`}</title>
       {cart.lines.length === 0 ? (
         <Page headingRef={heading}>
-          <EmptyNotice title="Your cart is empty">
-            <p>Choose a temple and add the prasadam you would like to collect.</p>
+          <EmptyNotice title={t('Your cart is empty')}>
+            <p>{t('Choose a temple and add the prasadam you would like to collect.')}</p>
             <Link to="/#temples" className="btn btn-primary mt-6">
-              Choose prasadam
+              {t('Choose prasadam')}
             </Link>
           </EmptyNotice>
         </Page>
@@ -52,9 +54,10 @@ interface PageProps {
 }
 
 function Page({ headingRef, intro, children }: PageProps) {
+  const { t } = useLanguage()
   return (
     <>
-      <PageIntro title="Your cart" headingRef={headingRef}>
+      <PageIntro title={t('Your cart')} headingRef={headingRef}>
         {intro}
       </PageIntro>
       <div className="column mt-8 sm:mt-10">{children}</div>
@@ -63,6 +66,7 @@ function Page({ headingRef, intro, children }: PageProps) {
 }
 
 function Checkout({ templeId, headingRef }: Pick<PageProps, 'headingRef'> & { templeId: string }) {
+  const { ml, t } = useLanguage()
   const { cart, count, clearCart } = useCart()
   const templesQuery = useTemples()
   const itemsQuery = useItems(templeId)
@@ -72,9 +76,9 @@ function Checkout({ templeId, headingRef }: Pick<PageProps, 'headingRef'> & { te
   if (templesQuery.data && !temple) {
     return (
       <Page headingRef={headingRef}>
-        <EmptyNotice title="The temple for this cart is no longer available">
+        <EmptyNotice title={t('The temple for this cart is no longer available')}>
           <button type="button" className="btn btn-primary mt-3" onClick={clearCart}>
-            Clear cart
+            {t('Clear cart')}
           </button>
         </EmptyNotice>
       </Page>
@@ -97,7 +101,7 @@ function Checkout({ templeId, headingRef }: Pick<PageProps, 'headingRef'> & { te
     return (
       <Page headingRef={headingRef}>
         <p role="status" className="font-semibold">
-          Loading your cart…
+          {t('Loading your cart…')}
         </p>
         <div aria-hidden="true" className={`${grid} mt-5 animate-pulse`}>
           <div className="h-80 rounded-2xl border border-rule" />
@@ -108,17 +112,17 @@ function Checkout({ templeId, headingRef }: Pick<PageProps, 'headingRef'> & { te
   }
 
   return (
-    <Page headingRef={headingRef} intro={`Collect from ${temple.name}`}>
+    <Page headingRef={headingRef} intro={ml ? `${t(temple.name)}: ഇവിടെ നിന്ന് വാങ്ങാം` : `Collect from ${temple.name}`}>
       <div className={grid}>
         {/* The order is already on its way, so the cart must not change under it. */}
         <section aria-labelledby="cart-heading" inert={pending} className="lg:col-start-1">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
             <h2 id="cart-heading" className="text-2xl">
-              Prasadam
+              {t('Prasadam')}
             </h2>
             <Link to="/#catalogue" className="btn btn-quiet px-5 max-sm:gap-1.5 max-sm:px-3.5">
               <Plus aria-hidden="true" size={20} />
-              Add more prasadam
+              {t('Add more prasadam')}
             </Link>
           </div>
           <CartLines items={itemsQuery.data} />
@@ -132,18 +136,18 @@ function Checkout({ templeId, headingRef }: Pick<PageProps, 'headingRef'> & { te
             <>
               <dl className="mt-5 space-y-2">
                 <div className="flex justify-between gap-6">
-                  <dt className="text-soft">Temple</dt>
-                  <dd className="text-right font-medium">{temple.place}</dd>
+                  <dt className="text-soft">{t('Temple')}</dt>
+                  <dd className="text-right font-medium">{ml ? temple.placeMl : temple.place}</dd>
                 </div>
                 <div className="flex justify-between gap-6">
-                  <dt className="text-soft">Prasadam</dt>
+                  <dt className="text-soft">{t('Prasadam')}</dt>
                   <dd className="font-medium">
-                    {count} {count === 1 ? 'item' : 'items'}
+                    {ml ? `${count} എണ്ണം` : `${count} ${count === 1 ? 'item' : 'items'}`}
                   </dd>
                 </div>
               </dl>
               <p className="mt-5 flex items-baseline justify-between border-t border-rule pt-5 text-xl font-bold">
-                <span>Total</span>
+                <span>{t('Total')}</span>
                 <span className="text-4xl tracking-tight">
                   {formatRupees(priceCart(cart.lines, itemsQuery.data).total)}
                 </span>

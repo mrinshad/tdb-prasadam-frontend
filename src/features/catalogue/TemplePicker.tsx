@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import type { Temple } from '../../api/types'
 import { templePhotos } from './templePhotos'
+import { useLanguage } from '../../lib/language'
 
 interface Props {
   temples: Temple[]
@@ -16,6 +17,7 @@ const row =
 const heading = 'text-3xl font-bold tracking-[-0.03em] sm:text-[2.75rem] sm:leading-tight'
 
 export function TemplePicker({ temples, selectedId, onSelect }: Props) {
+  const { ml, t } = useLanguage()
   const strip = useRef<HTMLDivElement>(null)
 
   // A remembered temple may sit at the far end of the strip.
@@ -26,11 +28,11 @@ export function TemplePicker({ temples, selectedId, onSelect }: Props) {
 
   return (
     <fieldset className="min-w-0">
-      <legend className={heading}>Choose your temple</legend>
+      <legend className={heading}>{t('Choose your temple')}</legend>
       <p className="mt-2 text-soft">
-        Each temple has its own prasadam. Pick one of the five to see what it offers.
+        {t('Each temple has its own prasadam. Pick one of the five to see what it offers.')}
       </p>
-      <div ref={strip} className={`relative ${row}`}>
+      <div ref={strip} className={`relative ${row} ${ml ? 'max-sm:auto-cols-[58%] sm:max-lg:auto-cols-[38%]' : ''}`}>
         {temples.map((temple) => {
           const photo = templePhotos[temple.id]
           return (
@@ -44,7 +46,7 @@ export function TemplePicker({ temples, selectedId, onSelect }: Props) {
                 value={temple.id}
                 checked={temple.id === selectedId}
                 onChange={() => onSelect(temple.id)}
-                aria-label={`${temple.name}, ${temple.district}`}
+                aria-label={`${t(temple.name)}, ${t(temple.district)}`}
                 className="absolute inset-0 z-10 size-full cursor-pointer appearance-none outline-none"
               />
               <span className="block aspect-square overflow-hidden bg-rule">
@@ -58,19 +60,19 @@ export function TemplePicker({ temples, selectedId, onSelect }: Props) {
                 )}
               </span>
               <span className="flex flex-1 flex-col p-3.5 sm:p-4">
-                <span className="text-lg leading-tight font-bold tracking-tight">{temple.place}</span>
-                <span lang="ml" className="text-soft">
-                  {temple.placeMl}
+                <span className="text-lg leading-tight font-bold tracking-tight">{ml ? temple.placeMl : temple.place}</span>
+                <span lang={ml ? 'en' : 'ml'} className="text-soft">
+                  {ml ? temple.place : temple.placeMl}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="mt-2.5 flex items-center gap-2 text-base text-soft group-has-checked:font-semibold group-has-checked:text-lotus"
+                  className={`mt-2.5 flex flex-wrap items-center gap-2 text-soft ${ml ? 'text-sm' : 'text-base'} group-has-checked:font-semibold group-has-checked:text-lotus`}
                 >
-                  <span className="flex size-5.5 items-center justify-center rounded-full border-[1.5px] border-[#8b8086] bg-white group-has-checked:border-lotus group-has-checked:bg-lotus group-has-checked:text-white">
+                  <span className="flex size-5.5 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#8b8086] bg-white group-has-checked:border-lotus group-has-checked:bg-lotus group-has-checked:text-white">
                     <Check size={14} strokeWidth={3} className="hidden group-has-checked:block" />
                   </span>
-                  <span className="group-has-checked:hidden">Select</span>
-                  <span className="hidden group-has-checked:inline">Selected</span>
+                  <span className="group-has-checked:hidden">{t('Select')}</span>
+                  <span className="hidden group-has-checked:inline">{t('Selected')}</span>
                 </span>
               </span>
             </label>
@@ -82,10 +84,11 @@ export function TemplePicker({ temples, selectedId, onSelect }: Props) {
 }
 
 export function LoadingTemples() {
+  const { t } = useLanguage()
   return (
     <div>
       <p role="status" className={heading}>
-        Loading temples…
+        {t('Loading temples…')}
       </p>
       <div aria-hidden="true" className={`${row} animate-pulse max-lg:overflow-hidden`}>
         {Array.from({ length: 5 }, (_, index) => (

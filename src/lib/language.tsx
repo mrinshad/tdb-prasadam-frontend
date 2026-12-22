@@ -1,10 +1,28 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { readStorage, writeStorage } from './storage'
 
-export const Malayalam = createContext(false)
+const STORAGE_KEY = 'prasadam.language'
+const Language = createContext({ ml: false, toggleLanguage: () => {} })
 
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [ml, setMl] = useState(() => readStorage(STORAGE_KEY) === 'ml')
+
+  useEffect(() => {
+    document.documentElement.lang = ml ? 'ml' : 'en-IN'
+  }, [ml])
+
+  function toggleLanguage() {
+    writeStorage(STORAGE_KEY, ml ? 'en' : 'ml')
+    setMl(!ml)
+  }
+
+  return <Language value={{ ml, toggleLanguage }}>{children}</Language>
+}
+
+/** `t` takes the English text. Sentences that need another word order check `ml` instead. */
 export function useLanguage() {
-  const ml = useContext(Malayalam)
-  return { ml, t: ml ? translate : (text: string) => text }
+  const { ml, toggleLanguage } = useContext(Language)
+  return { ml, toggleLanguage, t: ml ? translate : (text: string) => text }
 }
 
 function translate(text: string): string {
@@ -37,9 +55,6 @@ const messages: Record<string, string> = {
   'An item in your cart is not offered at this temple. Remove it to continue.': 'ഈ ക്ഷേത്രത്തിൽ ലഭ്യമല്ലാത്ത പ്രസാദം കാർട്ടിൽ നിന്ന് നീക്കുക.',
   'This order could not be found.': 'ഓർഡർ കണ്ടെത്തിയില്ല.',
   'Unknown item': 'അജ്ഞാത ഇനം',
-  'Kerala temple pre-orders': 'കേരളത്തിലെ ക്ഷേത്രങ്ങൾ',
-  'Choose temple': 'ക്ഷേത്രം തിരഞ്ഞെടുക്കൂ',
-  'Aranmula temple courtyard': 'ആറന്മുള ക്ഷേത്രമുറ്റം',
   'Order prasadam': 'പ്രസാദം ബുക്ക് ചെയ്യുക',
   'How to order': 'എങ്ങനെ ബുക്ക് ചെയ്യാം',
   'Counter staff': 'കൗണ്ടർ ജീവനക്കാർ',
@@ -50,17 +65,10 @@ const messages: Record<string, string> = {
   'Open menu': 'മെനു തുറക്കുക',
   Main: 'പ്രധാന മെനു',
   'Choose your temple': 'ക്ഷേത്രം തിരഞ്ഞെടുക്കൂ',
-  'Select the temple where you will collect your order.': 'പ്രസാദം വാങ്ങാൻ പോകുന്ന ക്ഷേത്രം തിരഞ്ഞെടുക്കുക.',
   'Select your prasadam': 'പ്രസാദം തിരഞ്ഞെടുക്കൂ',
-  'Browse the offerings or search by name in English or Malayalam.': 'പട്ടിക നോക്കുകയോ മലയാളത്തിലോ ഇംഗ്ലീഷിലോ പേര് തിരയുകയോ ചെയ്യുക.',
-  'Add prasadam to your cart': 'പ്രസാദം കാർട്ടിൽ ചേർക്കൂ',
-  'Use + or − to change the quantity. Open your cart to review it.': 'എണ്ണം മാറ്റാൻ + അല്ലെങ്കിൽ − അമർത്തുക. കാർട്ട് തുറന്ന് പരിശോധിക്കുക.',
   'Enter collection details and place your order': 'വിവരങ്ങൾ നൽകി ഓർഡർ ഉറപ്പാക്കൂ',
-  'Choose a counter and date. Keep your order number for collection.': 'കൗണ്ടറും തീയതിയും തിരഞ്ഞെടുക്കുക. ഓർഡർ നമ്പർ സൂക്ഷിക്കുക.',
-  'Your first order in four steps': 'നാല് ഘട്ടങ്ങളിൽ ബുക്ക് ചെയ്യാം',
   'Hide how to order': 'നിർദേശങ്ങൾ മറയ്ക്കുക',
   'Search prasadam': 'പ്രസാദം തിരയുക',
-  'English or Malayalam': 'മലയാളം അല്ലെങ്കിൽ ഇംഗ്ലീഷ്',
   'Loading temples…': 'ക്ഷേത്രങ്ങൾ ലഭ്യമാക്കുന്നു…',
   'Loading prasadam': 'പ്രസാദങ്ങൾ ലഭ്യമാക്കുന്നു',
   'No prasadam is available here right now': 'ഇവിടെ ഇപ്പോൾ പ്രസാദം ലഭ്യമല്ല',
@@ -69,8 +77,6 @@ const messages: Record<string, string> = {
   'Empty cart and change': 'കാർട്ട് ഒഴിച്ച് മാറ്റുക',
   Selected: 'തിരഞ്ഞെടുത്തു',
   'Out of stock': 'സ്റ്റോക്കില്ല',
-  'Add to cart': 'കാർട്ടിൽ ചേർക്കുക',
-  Unavailable: 'ലഭ്യമല്ല',
   Remove: 'നീക്കുക',
   Total: 'ആകെ',
   'View cart and order': 'കാർട്ട് തുറക്കുക',
@@ -110,13 +116,12 @@ const messages: Record<string, string> = {
   'Write down the order number or take a photo of this page.': 'ഓർഡർ നമ്പർ കുറിച്ചുവയ്ക്കുക അല്ലെങ്കിൽ ഈ പേജിന്റെ ഫോട്ടോ എടുക്കുക.',
   'Tell the counter staff your order number or mobile number.': 'കൗണ്ടറിൽ ഓർഡർ നമ്പറോ മൊബൈൽ നമ്പറോ പറയുക.',
   'Order more prasadam': 'വീണ്ടും ബുക്ക് ചെയ്യുക',
-  'Counter staff: orders': 'കൗണ്ടർ ഓർഡറുകൾ',
   'Loading orders…': 'ഓർഡറുകൾ ലഭ്യമാക്കുന്നു…',
   'No orders match these filters': 'ഈ വിവരങ്ങൾക്ക് യോജിക്കുന്ന ഓർഡറുകളില്ല',
   'There are no orders yet': 'ഇതുവരെ ഓർഡറുകളില്ല',
   'Check the number and date, or clear the filters to see every order.': 'നമ്പറും തീയതിയും പരിശോധിക്കുക. എല്ലാ ഓർഡറുകൾക്കും ഫിൽട്ടറുകൾ നീക്കുക.',
   'Find orders': 'ഓർഡറുകൾ കണ്ടെത്തുക',
-  'All or part of it': 'മുഴുവൻ നമ്പറോ ഒരു ഭാഗമോ',
+  'All or part of it': 'ഏതാനും അക്കങ്ങൾ',
   Search: 'തിരയുക',
   Status: 'നില',
   'All statuses': 'എല്ലാ നിലകളും',
@@ -143,6 +148,38 @@ const messages: Record<string, string> = {
   'No longer available. Remove it to continue.': 'ഇപ്പോൾ ലഭ്യമല്ല. തുടരാൻ കാർട്ടിൽ നിന്ന് നീക്കുക.',
   'Now out of stock. Remove it to continue.': 'സ്റ്റോക്ക് തീർന്നു. തുടരാൻ കാർട്ടിൽ നിന്ന് നീക്കുക.',
   'Some prasadam in your cart needs attention. Fix the items marked in red first.': 'കാർട്ടിൽ ചുവപ്പിൽ കാണിച്ചിരിക്കുന്നവ ആദ്യം ശരിയാക്കുക.',
+  'Add items to your cart': 'പ്രസാദം കാർട്ടിൽ ചേർക്കൂ',
+  'Choose a temple and add the prasadam you would like to collect.': 'ഒരു ക്ഷേത്രം തിരഞ്ഞെടുത്ത് വേണ്ട പ്രസാദം ചേർക്കുക.',
+  'Choose a temple, pick your prasadam and a collection date, then collect it at the temple counter.': 'ക്ഷേത്രവും പ്രസാദവും തീയതിയും തിരഞ്ഞെടുക്കുക. ക്ഷേത്രത്തിലെ കൗണ്ടറിൽ നിന്ന് വാങ്ങുക.',
+  'Choose your collection date': 'ഇഷ്ടമുള്ള തീയതി',
+  'Collect at the counter': 'കൗണ്ടറിൽ നിന്ന് വാങ്ങാം',
+  'Collection counters did not load.': 'കൗണ്ടറുകൾ ലഭ്യമായില്ല.',
+  'Collection receipt': 'പ്രസാദം വാങ്ങാനുള്ള രസീത്',
+  'Counter orders': 'കൗണ്ടർ ഓർഡറുകൾ',
+  'Counter staff orders': 'കൗണ്ടർ ഓർഡറുകൾ',
+  'Each temple has its own prasadam. Pick one of the five to see what it offers.': 'ഓരോ ക്ഷേത്രത്തിനും അതിന്റേതായ പ്രസാദങ്ങളുണ്ട്. അവ കാണാൻ അഞ്ചിലൊന്ന് തിരഞ്ഞെടുക്കുക.',
+  'English or മലയാളം': 'മലയാളം അല്ലെങ്കിൽ English',
+  'First time ordering?': 'ആദ്യമായി ബുക്ക് ചെയ്യുകയാണോ?',
+  'Four small steps': 'നാല് ചെറിയ ഘട്ടങ്ങൾ',
+  'Five Kerala temples': 'അഞ്ച് ക്ഷേത്രങ്ങൾ',
+  Footer: 'അടിക്കുറിപ്പ് മെനു',
+  'For counter staff. Find an order by mobile number, date or status.': 'കൗണ്ടർ ജീവനക്കാർക്ക്. മൊബൈൽ നമ്പർ, തീയതി, നില എന്നിവ വഴി ഓർഡർ കണ്ടെത്തുക.',
+  'Give a name and mobile number, choose a counter and date, and keep the order number.': 'പേരും മൊബൈൽ നമ്പറും നൽകുക. കൗണ്ടറും തീയതിയും തിരഞ്ഞെടുക്കുക. ഓർഡർ നമ്പർ സൂക്ഷിക്കുക.',
+  'Look at the price and how many are available.': 'വിലയും ലഭ്യമായ എണ്ണവും നോക്കുക.',
+  'Need help with your order?': 'ബുക്ക് ചെയ്യാൻ സഹായം വേണോ?',
+  'Order confirmed': 'ഓർഡർ സ്ഥിരീകരിച്ചു',
+  'Order summary': 'ഓർഡർ ചുരുക്കം',
+  'Page not found': 'പേജ് കണ്ടെത്തിയില്ല',
+  'See what is available': 'ലഭ്യമായവ കാണാം',
+  Select: 'തിരഞ്ഞെടുക്കുക',
+  'Start with your temple': 'ക്ഷേത്രം തിരഞ്ഞെടുത്ത് തുടങ്ങാം',
+  'Take your time. You can change your cart at any point before you place the order.': 'സാവധാനം ചെയ്യാം. ഓർഡർ ഉറപ്പാക്കുന്നതിന് മുമ്പ് എപ്പോൾ വേണമെങ്കിലും കാർട്ട് മാറ്റാം.',
+  'Tap the picture of the temple you will visit.': 'പോകുന്ന ക്ഷേത്രത്തിന്റെ ചിത്രത്തിൽ തൊടുക.',
+  'Tap “Add to cart”. Use + and − to change how many.': '“കാർട്ടിൽ ചേർക്കുക” അമർത്തുക. എണ്ണം മാറ്റാൻ +, − ഉപയോഗിക്കുക.',
+  'The day you will visit.': 'നിങ്ങൾ വരുന്ന ദിവസം.',
+  'This is a demonstration with sample offerings, prices, stock and pictures. It is not an official Travancore Devaswom Board website, and no payment is taken here.': 'ഇത് ഒരു മാതൃകയാണ്. പ്രസാദങ്ങളും വിലയും ലഭ്യതയും ചിത്രങ്ങളും ഉദാഹരണങ്ങൾ മാത്രം. ഇത് തിരുവിതാംകൂർ ദേവസ്വം ബോർഡിന്റെ ഔദ്യോഗിക വെബ്‌സൈറ്റല്ല. ഇവിടെ പണം സ്വീകരിക്കുന്നില്ല.',
+  'Where you will pick up your prasadam.': 'പ്രസാദം എവിടെ നിന്ന് വാങ്ങും.',
+  'Who the order is for.': 'ആരുടെ പേരിലാണ് ഓർഡർ.',
   'Sabarimala Sree Dharma Sastha Temple': 'ശബരിമല ശ്രീ ധർമ്മശാസ്താ ക്ഷേത്രം',
   'Ettumanoor Mahadeva Temple': 'ഏറ്റുമാനൂർ മഹാദേവ ക്ഷേത്രം',
   'Vaikom Mahadeva Temple': 'വൈക്കം മഹാദേവ ക്ഷേത്രം',

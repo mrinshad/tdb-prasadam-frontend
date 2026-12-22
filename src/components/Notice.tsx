@@ -1,9 +1,11 @@
 import { CircleAlert } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { LotusMark } from './LotusMark'
+import { useLanguage } from '../lib/language'
 
 /** An error message with a recovery action. */
 export function ErrorNotice({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const { t } = useLanguage()
   function retry() {
     // This notice disappears while loading, so keep keyboard focus on the page content.
     document.getElementById('main')?.focus({ preventScroll: true })
@@ -17,10 +19,10 @@ export function ErrorNotice({ message, onRetry }: { message: string; onRetry: ()
     >
       <p className="flex gap-3 font-semibold text-alert">
         <CircleAlert aria-hidden="true" className="shrink-0" />
-        <span>{message}</span>
+        <span>{t(message)}</span>
       </p>
       <button type="button" className="btn btn-primary shrink-0" onClick={retry}>
-        Try again
+        {t('Try again')}
       </button>
     </div>
   )
