@@ -1,5 +1,6 @@
 import type { Item } from '../../api/types'
 import { formatRupees } from '../../lib/money'
+import { QuantityControl } from '../cart/QuantityControl'
 import { ItemPicture } from './ItemPicture'
 
 const LOW_STOCK = 5
@@ -30,6 +31,9 @@ export function ItemRow({ item }: { item: Item }) {
           <StockLabel stock={item.stock} />
           {!soldOut && <span>Limit {item.maxPerOrder} per order</span>}
         </p>
+        <div className="mt-3">
+          <QuantityControl item={item} />
+        </div>
       </div>
     </li>
   )

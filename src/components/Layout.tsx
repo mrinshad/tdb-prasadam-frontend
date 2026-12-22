@@ -1,10 +1,12 @@
 import { Link, NavLink, Outlet } from 'react-router'
+import { useCart } from '../features/cart/CartContext'
 import { TempleRoof } from './TempleRoof'
 
 const navLink =
   'flex min-h-12 items-center border-b-4 border-transparent px-1 pt-1 font-semibold hover:border-brass-light/50 aria-[current=page]:border-brass-light'
 
 export function Layout() {
+  const { count } = useCart()
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -22,6 +24,9 @@ export function Layout() {
           <nav aria-label="Main" className="flex flex-wrap gap-x-6">
             <NavLink to="/" end className={navLink}>
               Order prasadam
+            </NavLink>
+            <NavLink to="/checkout" className={navLink}>
+              My cart{count > 0 && ` (${count})`}
             </NavLink>
           </nav>
         </div>

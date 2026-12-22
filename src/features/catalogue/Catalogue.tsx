@@ -1,20 +1,15 @@
-import { useQuery } from '@tanstack/react-query'
 import { Search } from 'lucide-react'
 import { useState } from 'react'
-import { getItems } from '../../api/mockApi'
+import { useItems } from '../../api/queries'
 import type { Temple } from '../../api/types'
 import { EmptyNotice, ErrorNotice } from '../../components/Notice'
+import { CartBar } from '../cart/CartBar'
 import { ItemRow } from './ItemRow'
 import { templePhotos } from './templePhotos'
 
 export function Catalogue({ temple }: { temple: Temple }) {
   const [search, setSearch] = useState('')
-  const itemsQuery = useQuery({
-    // Keyed by temple, so a slow response for another temple is never shown here.
-    queryKey: ['items', temple.id],
-    queryFn: () => getItems(temple.id),
-  })
-
+  const itemsQuery = useItems(temple.id)
   const photo = templePhotos[temple.id]
   const available = itemsQuery.data?.filter((item) => item.active) ?? []
   const term = search.trim().toLowerCase()
@@ -91,6 +86,7 @@ export function Catalogue({ temple }: { temple: Temple }) {
           ))}
         </ul>
       )}
+      {itemsQuery.data && <CartBar items={itemsQuery.data} />}
     </section>
   )
 }
