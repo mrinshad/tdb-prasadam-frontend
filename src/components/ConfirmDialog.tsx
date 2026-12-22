@@ -33,7 +33,7 @@ export function ConfirmDialog(props: Props) {
         event.preventDefault()
         if (!pending) onCancel()
       }}
-      className="m-auto w-[min(30rem,calc(100%-2rem))] rounded-3xl bg-sheet p-6 text-ink shadow-lift backdrop:bg-plum/60 sm:p-8"
+      className="m-auto w-[min(30rem,calc(100%-2rem))] rounded-2xl bg-sheet p-6 text-ink shadow-lift backdrop:bg-plum/60 sm:p-8"
     >
       <h2 id={`${id}-title`} className="text-2xl">
         {title}

@@ -5,7 +5,7 @@ import { useCart } from '../features/cart/CartContext'
 import { Brand } from './LotusMark'
 
 const navLink =
-  'flex min-h-12 items-center rounded-full px-4 font-medium transition-colors hover:text-lotus max-md:text-lg'
+  'flex min-h-12 items-center rounded-full px-4 font-medium transition-colors hover:text-lotus max-lg:text-lg'
 
 function SiteHeader() {
   const { count } = useCart()
@@ -15,7 +15,7 @@ function SiteHeader() {
 
   return (
     <header
-      className="column relative z-20 flex h-20 items-center gap-2"
+      className="column relative z-20 flex h-20 items-center gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr]"
       onKeyDown={(event) => {
         if (event.key !== 'Escape' || !open) return
         close()
@@ -28,18 +28,18 @@ function SiteHeader() {
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
         aria-controls="site-menu"
-        className="-ml-3 flex size-12 items-center justify-center rounded-full hover:bg-petal md:hidden"
+        className="-ml-2 flex size-12 items-center justify-center rounded-full hover:bg-stone lg:hidden"
         onClick={() => setOpen(!open)}
       >
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
-      <Link to="/" onClick={close} className="mr-auto rounded-full">
+      <Link to="/" onClick={close} className="mr-auto rounded-lg">
         <Brand />
       </Link>
       <nav
         id="site-menu"
         aria-label="Main"
-        className={`max-md:absolute max-md:inset-x-4 max-md:top-18 max-md:rounded-3xl max-md:bg-sheet max-md:p-3 max-md:shadow-lift md:flex md:items-center md:gap-1 ${open ? '' : 'max-md:hidden'}`}
+        className={`max-lg:absolute max-lg:inset-x-4 max-lg:top-18 max-lg:rounded-2xl max-lg:bg-white max-lg:p-2 max-lg:shadow-lift lg:flex lg:items-center lg:gap-1 ${open ? '' : 'max-lg:hidden'}`}
       >
         <Link to="/#temples" onClick={close} className={navLink}>
           Order prasadam
@@ -55,13 +55,13 @@ function SiteHeader() {
         to="/checkout"
         aria-label={count > 0 ? `My cart (${count})` : 'My cart'}
         onClick={close}
-        className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-lift transition-colors hover:text-lotus md:ml-3"
+        className="relative flex size-12 shrink-0 items-center justify-center rounded-full transition-colors hover:text-lotus lg:-mr-2 lg:justify-self-end"
       >
         <ShoppingBag aria-hidden="true" />
         {count > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -top-1 -right-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-lotus px-1.5 text-sm font-bold text-white tabular-nums"
+            className="absolute top-0 -right-0.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-lotus px-1.5 text-sm font-bold text-white"
           >
             {count}
           </span>
@@ -74,11 +74,11 @@ function SiteHeader() {
 function SiteFooter() {
   const link = 'inline-flex min-h-12 items-center font-medium underline-offset-4 hover:text-lotus hover:underline'
   return (
-    <footer className="column mt-16 flex flex-col gap-x-12 gap-y-6 rounded-t-[2rem] bg-blush py-10 lg:flex-row lg:items-start lg:justify-between lg:py-12">
+    <footer className="column mt-16 flex flex-col gap-x-12 gap-y-5 border-t border-rule py-10 lg:flex-row lg:items-start lg:justify-between lg:py-12">
       <div className="max-w-[56ch]">
         <Brand />
         <p className="mt-4 text-base text-soft">
-          This is a demonstration with sample offerings, prices, stock and pack pictures. It is not an
+          This is a demonstration with sample offerings, prices, stock and pictures. It is not an
           official Travancore Devaswom Board website, and no payment is taken here.
         </p>
       </div>
@@ -117,7 +117,7 @@ export function Layout() {
   }, [pathname, hash, key])
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[84rem] flex-col overflow-clip bg-sheet sm:my-6 sm:min-h-[calc(100dvh-3rem)] sm:w-[calc(100%-3rem)] sm:rounded-[2rem]">
+    <div className="mx-auto flex min-h-dvh max-w-[84rem] flex-col overflow-clip bg-sheet sm:my-6 sm:min-h-[calc(100dvh-3rem)] sm:w-[calc(100%-3rem)] sm:rounded-3xl">
       <a
         href="#main"
         className="btn btn-primary sr-only z-30 focus:not-sr-only focus:absolute focus:top-3 focus:left-3"

@@ -62,7 +62,7 @@ export function OrdersPage() {
         ) : (
           <div aria-hidden="true" className="animate-pulse space-y-3">
             {Array.from({ length: 6 }, (_, index) => (
-              <div key={index} className="h-20 rounded-2xl bg-blush" />
+              <div key={index} className="h-20 rounded-2xl bg-stone" />
             ))}
           </div>
         )
@@ -109,7 +109,7 @@ function Pagination({ page, pageCount, onChange }: PaginationProps) {
   return (
     <nav aria-label="Order pages" className="mt-8 flex flex-wrap items-center justify-between gap-3 sm:justify-center sm:gap-6">
       {step('Previous', page - 1)}
-      <span className="font-semibold tabular-nums">
+      <span className="font-semibold">
         Page {page} of {pageCount}
       </span>
       {step('Next', page + 1)}

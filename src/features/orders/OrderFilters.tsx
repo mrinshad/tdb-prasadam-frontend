@@ -13,7 +13,7 @@ export function OrderFilters({ query, filtered, setFilter, clearFilters }: Retur
   return (
     <section
       aria-label="Find orders"
-      className="grid items-end gap-4 rounded-3xl border border-rule bg-white p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-[2fr_1fr_1fr_auto]"
+      className="grid items-end gap-4 rounded-2xl border border-rule bg-white p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-[2fr_1fr_1fr_auto]"
     >
       <form onSubmit={searchPhone}>
         <label htmlFor="phone-search" className={label}>

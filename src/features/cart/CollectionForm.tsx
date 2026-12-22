@@ -134,7 +134,7 @@ export function CollectionForm({ templeId, pending, error, summary, onSubmit }: 
       </div>
       <section
         aria-labelledby="summary-heading"
-        className="rounded-3xl bg-blush p-6 sm:p-8 lg:sticky lg:top-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        className="rounded-2xl bg-stone p-6 sm:p-8 lg:sticky lg:top-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
       >
         <h2 id="summary-heading" className="text-2xl">
           Order summary
@@ -165,7 +165,7 @@ export function CollectionForm({ templeId, pending, error, summary, onSubmit }: 
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="min-w-0 rounded-3xl border border-rule bg-white p-5 sm:p-7">
+    <fieldset className="min-w-0 rounded-2xl border border-rule bg-white p-5 sm:p-7">
       <legend className="float-left mb-5 w-full text-2xl font-bold tracking-[-0.03em]">{title}</legend>
       <div className="clear-both grid items-start gap-x-6 gap-y-5 sm:grid-cols-2">{children}</div>
     </fieldset>

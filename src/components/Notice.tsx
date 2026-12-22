@@ -13,7 +13,7 @@ export function ErrorNotice({ message, onRetry }: { message: string; onRetry: ()
   return (
     <div
       role="alert"
-      className="flex flex-col items-start gap-4 rounded-3xl bg-alert-tint p-6 sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col items-start gap-4 rounded-2xl bg-alert-tint p-6 sm:flex-row sm:items-center sm:justify-between"
     >
       <p className="flex gap-3 font-semibold text-alert">
         <CircleAlert aria-hidden="true" className="shrink-0" />
@@ -28,8 +28,8 @@ export function ErrorNotice({ message, onRetry }: { message: string; onRetry: ()
 
 export function EmptyNotice({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-3xl bg-blush px-6 py-14 text-center">
-      <LotusMark className="size-12" />
+    <div className="flex flex-col items-center rounded-2xl bg-stone px-6 py-14 text-center">
+      <LotusMark className="h-9 w-11" />
       <p className="mt-4 text-2xl font-bold tracking-tight">{title}</p>
       {children && <div className="mt-2 text-soft">{children}</div>}
     </div>

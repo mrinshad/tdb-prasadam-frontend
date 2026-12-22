@@ -5,7 +5,7 @@ import { formatRupees } from '../../lib/money'
 
 const statusColour: Record<OrderStatus, string> = {
   Confirmed: 'bg-leaf-tint text-leaf',
-  Collected: 'bg-frame text-ink',
+  Collected: 'bg-stone text-soft',
   Cancelled: 'bg-alert-tint text-alert',
 }
 
@@ -19,7 +19,7 @@ export function OrdersTable({ orders, onCancel }: { orders: Order[]; onCancel: (
   return (
     <table role="table" aria-label="Orders" className="w-full text-left text-base max-xl:block">
       <thead role="rowgroup" className="max-xl:sr-only">
-        <tr role="row" className="bg-blush">
+        <tr role="row" className="bg-stone">
           {columns.map((column) => (
             <th key={column} role="columnheader" scope="col" className="py-4 pr-4 font-semibold first:rounded-l-2xl first:pl-5 last:rounded-r-2xl">
               {column}
@@ -29,7 +29,7 @@ export function OrdersTable({ orders, onCancel }: { orders: Order[]; onCancel: (
       </thead>
       <tbody role="rowgroup" className="max-xl:grid max-xl:gap-4 md:max-xl:grid-cols-2">
         {orders.map((order) => (
-          <tr key={order.id} role="row" className="align-top max-xl:flex max-xl:flex-col max-xl:rounded-3xl max-xl:border max-xl:border-rule max-xl:bg-white max-xl:p-5 xl:border-b xl:border-rule xl:hover:bg-blush/60">
+          <tr key={order.id} role="row" className="align-top max-xl:flex max-xl:flex-col max-xl:rounded-2xl max-xl:border max-xl:border-rule max-xl:bg-white max-xl:p-5 xl:border-b xl:border-rule xl:hover:bg-stone/50">
             <Cell label="Order">
               <strong className="text-lg whitespace-nowrap">{order.id}</strong>
             </Cell>
@@ -39,7 +39,7 @@ export function OrdersTable({ orders, onCancel }: { orders: Order[]; onCancel: (
             <Cell label="Devotee">
               {order.devoteeName}
               <br />
-              <span className="tabular-nums">{order.phone}</span>
+              <span>{order.phone}</span>
             </Cell>
             <Cell label="Temple">{order.templeName}</Cell>
             <Cell label="Prasadam">
@@ -52,7 +52,7 @@ export function OrdersTable({ orders, onCancel }: { orders: Order[]; onCancel: (
               </ul>
             </Cell>
             <Cell label="Total">
-              <strong className="text-lg tabular-nums">{formatRupees(order.total)}</strong>
+              <strong className="text-lg">{formatRupees(order.total)}</strong>
             </Cell>
             <Cell label="Status">
               <span className={`chip ${statusColour[order.status]}`}>{order.status}</span>

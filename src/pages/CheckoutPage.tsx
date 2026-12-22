@@ -12,7 +12,7 @@ import { usePlaceOrder } from '../features/cart/usePlaceOrder'
 import { formatRupees } from '../lib/money'
 
 /** Cart and details on the left, the order summary beside them on wide screens. */
-const grid = 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-x-8'
+const grid = 'grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-x-8'
 
 export function CheckoutPage() {
   const { cart } = useCart()
@@ -100,8 +100,8 @@ function Checkout({ templeId, headingRef }: Pick<PageProps, 'headingRef'> & { te
           Loading your cart…
         </p>
         <div aria-hidden="true" className={`${grid} mt-5 animate-pulse`}>
-          <div className="h-80 rounded-3xl border border-rule" />
-          <div className="h-80 rounded-3xl bg-blush" />
+          <div className="h-80 rounded-2xl border border-rule" />
+          <div className="h-80 rounded-2xl bg-stone" />
         </div>
       </Page>
     )
@@ -112,11 +112,11 @@ function Checkout({ templeId, headingRef }: Pick<PageProps, 'headingRef'> & { te
       <div className={grid}>
         {/* The order is already on its way, so the cart must not change under it. */}
         <section aria-labelledby="cart-heading" inert={pending} className="lg:col-start-1">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
             <h2 id="cart-heading" className="text-2xl">
               Prasadam
             </h2>
-            <Link to="/#catalogue" className="btn btn-tint px-5">
+            <Link to="/#catalogue" className="btn btn-quiet px-5 max-sm:gap-1.5 max-sm:px-3.5">
               <Plus aria-hidden="true" size={20} />
               Add more prasadam
             </Link>
@@ -142,9 +142,9 @@ function Checkout({ templeId, headingRef }: Pick<PageProps, 'headingRef'> & { te
                   </dd>
                 </div>
               </dl>
-              <p className="mt-5 flex items-baseline justify-between border-t border-rose pt-5 text-xl font-bold">
+              <p className="mt-5 flex items-baseline justify-between border-t border-rule pt-5 text-xl font-bold">
                 <span>Total</span>
-                <span className="text-4xl tracking-tight tabular-nums">
+                <span className="text-4xl tracking-tight">
                   {formatRupees(priceCart(cart.lines, itemsQuery.data).total)}
                 </span>
               </p>
