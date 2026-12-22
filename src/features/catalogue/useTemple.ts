@@ -1,16 +1,18 @@
-import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { getTemples } from '../../api/mockApi'
+import { useTemples } from '../../api/queries'
 import { readStorage, writeStorage } from '../../lib/storage'
+import { useCart } from '../cart/CartContext'
 
 const STORAGE_KEY = 'prasadam.temple'
 
-/** The remembered temple, or the first one on a first visit. */
+/** The cart's temple if it has items, then the remembered temple, then the first one. */
 export function useTemple() {
-  const templesQuery = useQuery({ queryKey: ['temples'], queryFn: getTemples, staleTime: Infinity })
+  const templesQuery = useTemples()
+  const { cart } = useCart()
   const [savedId, setSavedId] = useState(() => readStorage(STORAGE_KEY))
   const temples = templesQuery.data ?? []
-  const temple = temples.find((candidate) => candidate.id === savedId) ?? temples.at(0)
+  const byId = (id: string | null) => temples.find((candidate) => candidate.id === id)
+  const temple = (cart.lines.length > 0 && byId(cart.templeId)) || byId(savedId) || temples.at(0)
 
   function selectTemple(templeId: string) {
     setSavedId(templeId)

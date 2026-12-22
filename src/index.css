@@ -21,6 +21,8 @@
 @layer base {
   html {
     accent-color: var(--color-leaf);
+    /* Keeps focused controls clear of the sticky cart bar. */
+    scroll-padding-bottom: 8rem;
     scrollbar-color: var(--color-brass) var(--color-sand);
   }
 
