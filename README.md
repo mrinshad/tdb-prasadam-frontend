@@ -30,3 +30,23 @@ VITE_MOCK_FAILURE_RATE=0 npm run dev
 ```
 
 Orders and stock are kept in memory and reset when the page is reloaded.
+
+## Sample data
+
+The five temples are real. Offerings, prices, pack sizes, counters, stock and orders are illustrative and are not verified official information.
+
+Each item has a maximum quantity per order. The Aravana limit of 30 follows [a reported restriction at Sabarimala](https://www.newindianexpress.com/states/kerala/2026/Dec/16/sabarimala-restricts-aravana-sale-to-30-tins-per-person-over-alleged-misuse) announced on 16 December 2026. The other limits are assumptions. Limits apply to a single order, not to a person across several orders.
+
+## Asset credits
+
+Temple photographs come from Wikimedia Commons and were cropped, resized and compressed. Adapted CC BY-SA images remain under their original licence.
+
+| Temple | Photograph | Licence |
+| --- | --- | --- |
+| Sabarimala | [Vinayaraj](https://commons.wikimedia.org/wiki/File:Sabarimala_temple_during_Periyar_butterfly_survey_at_Sabarimala,_2014_(1).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Ettumanoor | [Ms Sarah Welch](https://commons.wikimedia.org/wiki/File:009242022_Ettumanoor_Mahadeva_temple,_Kottayam_Kerala_005.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Vaikom | [Ms Sarah Welch](https://commons.wikimedia.org/wiki/File:009262022_Vaikom_Mahadeva_temple_aerial_view,_Kottayam_Kerala_012.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Aranmula | [Prasanth C7](https://commons.wikimedia.org/wiki/File:Aranmula_Temple_View.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Chengannur | [Balaji Kasirajan](https://commons.wikimedia.org/wiki/File:Mahadeva_temple,_Chengannur_-_Entrance.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+Prasadam and temple roof drawings are original. The typeface is [Anek Malayalam](https://github.com/EkType/Anek) (SIL Open Font License), and interface icons are from [Lucide](https://lucide.dev) (ISC).
