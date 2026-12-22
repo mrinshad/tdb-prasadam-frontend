@@ -14,6 +14,7 @@ afterEach(() => {
 })
 
 window.scrollTo = () => {}
+Element.prototype.scrollIntoView = () => {}
 
 // jsdom has the dialog element but not its methods.
 HTMLDialogElement.prototype.showModal = function () {

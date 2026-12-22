@@ -1,73 +1,134 @@
-import { ShoppingBasket } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { Menu, ShoppingBag, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useCart } from '../features/cart/CartContext'
-import { TempleRoof } from './TempleRoof'
+import { Brand } from './LotusMark'
 
 const navLink =
-  'flex min-h-12 items-center font-semibold whitespace-nowrap decoration-lamp decoration-3 underline-offset-8 hover:underline aria-[current=page]:underline'
+  'flex min-h-12 items-center rounded-full px-4 font-medium transition-colors hover:text-lotus max-lg:text-lg'
+
+function SiteHeader() {
+  const { count } = useCart()
+  const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const close = () => setOpen(false)
+
+  return (
+    <header
+      className="column relative z-20 flex h-20 items-center gap-2 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+      onKeyDown={(event) => {
+        if (event.key !== 'Escape' || !open) return
+        close()
+        menuButton.current?.focus()
+      }}
+    >
+      <button
+        ref={menuButton}
+        type="button"
+        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-expanded={open}
+        aria-controls="site-menu"
+        className="-ml-2 flex size-12 items-center justify-center rounded-full hover:bg-stone lg:hidden"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+      </button>
+      <Link to="/" onClick={close} className="mr-auto rounded-lg">
+        <Brand />
+      </Link>
+      <nav
+        id="site-menu"
+        aria-label="Main"
+        className={`max-lg:absolute max-lg:inset-x-4 max-lg:top-18 max-lg:rounded-2xl max-lg:bg-white max-lg:p-2 max-lg:shadow-lift lg:flex lg:items-center lg:gap-1 ${open ? '' : 'max-lg:hidden'}`}
+      >
+        <Link to="/#temples" onClick={close} className={navLink}>
+          Order prasadam
+        </Link>
+        <Link to="/#how-to-order" onClick={close} className={navLink}>
+          How to order
+        </Link>
+        <NavLink to="/orders" onClick={close} className={`${navLink} aria-[current=page]:text-lotus`}>
+          Counter staff
+        </NavLink>
+      </nav>
+      <Link
+        to="/checkout"
+        aria-label={count > 0 ? `My cart (${count})` : 'My cart'}
+        onClick={close}
+        className="relative flex size-12 shrink-0 items-center justify-center rounded-full transition-colors hover:text-lotus lg:-mr-2 lg:justify-self-end"
+      >
+        <ShoppingBag aria-hidden="true" />
+        {count > 0 && (
+          <span
+            aria-hidden="true"
+            className="absolute top-0 -right-0.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-lotus px-1.5 text-sm font-bold text-white"
+          >
+            {count}
+          </span>
+        )}
+      </Link>
+    </header>
+  )
+}
+
+function SiteFooter() {
+  const link = 'inline-flex min-h-12 items-center font-medium underline-offset-4 hover:text-lotus hover:underline'
+  return (
+    <footer className="column mt-16 flex flex-col gap-x-12 gap-y-5 border-t border-rule py-10 lg:flex-row lg:items-start lg:justify-between lg:py-12">
+      <div className="max-w-[56ch]">
+        <Brand />
+        <p className="mt-4 text-base text-soft">
+          This is a demonstration with sample offerings, prices, stock and pictures. It is not an
+          official Travancore Devaswom Board website, and no payment is taken here.
+        </p>
+      </div>
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-8">
+        <Link to="/#temples" className={link}>
+          Order prasadam
+        </Link>
+        <Link to="/#how-to-order" className={link}>
+          How to order
+        </Link>
+        <Link to="/orders" className={link}>
+          Counter staff
+        </Link>
+      </nav>
+    </footer>
+  )
+}
 
 export function Layout() {
-  const { count } = useCart()
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const main = useRef<HTMLElement>(null)
   const previousPath = useRef(pathname)
 
-  // Start each new page at the top, with focus moved past the header.
+  // Links with a hash go to that section. Any other new page starts at the top,
+  // with focus moved past the header.
   useEffect(() => {
-    if (previousPath.current === pathname) return
+    const section = hash ? document.getElementById(hash.slice(1)) : null
+    if (section) {
+      section.scrollIntoView()
+      section.focus({ preventScroll: true })
+    } else if (previousPath.current !== pathname) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      main.current?.focus({ preventScroll: true })
+    }
     previousPath.current = pathname
-    if (hash) return
-    window.scrollTo({ top: 0, behavior: 'instant' })
-    main.current?.focus({ preventScroll: true })
-  }, [pathname, hash])
+  }, [pathname, hash, key])
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="mx-auto flex min-h-dvh max-w-[84rem] flex-col overflow-clip bg-sheet sm:my-6 sm:min-h-[calc(100dvh-3rem)] sm:w-[calc(100%-3rem)] sm:rounded-3xl">
       <a
         href="#main"
-        className="btn btn-primary sr-only z-20 focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+        className="btn btn-primary sr-only z-30 focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
       >
         Skip to main content
       </a>
-      <header>
-        <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-3 pt-3 pb-1 sm:gap-x-8 lg:pb-3 lg:grid-cols-[1fr_auto_auto]">
-          <Link to="/" className="flex w-fit items-center gap-2 text-kumkum sm:gap-3">
-            <TempleRoof className="h-9 w-auto sm:h-11" />
-            <span className="font-display text-xl leading-none font-semibold whitespace-nowrap sm:text-2xl">TDB Prasadam</span>
-          </Link>
-          <nav
-            aria-label="Main"
-            className="flex gap-x-2 max-lg:order-last max-lg:col-span-2 max-lg:justify-between max-lg:text-base sm:gap-x-8 sm:max-lg:justify-start"
-          >
-            <NavLink to="/" end className={navLink}>
-              Order prasadam
-            </NavLink>
-            <Link to="/#how-to-order" className={navLink}>
-              How to order
-            </Link>
-            <NavLink to="/orders" className={`${navLink} text-soft`}>
-              Counter staff
-            </NavLink>
-          </nav>
-          <NavLink to="/checkout" className="btn btn-secondary aria-[current=page]:bg-sandal whitespace-nowrap max-sm:px-3.5">
-            <ShoppingBasket aria-hidden="true" className="size-5.5 max-sm:hidden" />
-            My cart{count > 0 && ` (${count})`}
-          </NavLink>
-        </div>
-      </header>
+      <SiteHeader />
       <main ref={main} id="main" tabIndex={-1} className="flex-1 outline-none">
         <Outlet />
       </main>
-      <footer className="on-dark mt-16 bg-dusk text-white">
-        <div className="wrap flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:gap-12">
-          <TempleRoof className="h-16 w-auto shrink-0 self-start text-lamp sm:self-center" />
-          <p className="max-w-prose text-base text-sandal-deep">
-            This is a demonstration with sample offerings, prices and stock. It is not an official
-            Travancore Devaswom Board website, and no payment is taken here.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react'
 import type { SubmitEvent } from 'react'
 import { orderStatuses, type useOrderFilters } from './useOrderFilters'
 
@@ -12,7 +13,7 @@ export function OrderFilters({ query, filtered, setFilter, clearFilters }: Retur
   return (
     <section
       aria-label="Find orders"
-      className="mt-6 grid items-end gap-x-6 gap-y-4 rounded-3xl bg-sandal p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-[2fr_1fr_1fr_auto]"
+      className="grid items-end gap-4 rounded-2xl border border-rule bg-white p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-[2fr_1fr_1fr_auto]"
     >
       <form onSubmit={searchPhone}>
         <label htmlFor="phone-search" className={label}>
@@ -31,7 +32,8 @@ export function OrderFilters({ query, filtered, setFilter, clearFilters }: Retur
             placeholder="All or part of it"
             className="field min-w-0"
           />
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary min-h-13 px-5">
+            <Search aria-hidden="true" size={20} className="max-sm:hidden" />
             Search
           </button>
         </div>
@@ -56,7 +58,7 @@ export function OrderFilters({ query, filtered, setFilter, clearFilters }: Retur
           id="status-filter"
           value={query.status ?? ''}
           onChange={(event) => setFilter('status', event.target.value)}
-          className="field"
+          className="field select-field"
         >
           <option value="">All statuses</option>
           {orderStatuses.map((status) => (
@@ -68,7 +70,7 @@ export function OrderFilters({ query, filtered, setFilter, clearFilters }: Retur
         type="button"
         aria-disabled={!filtered}
         onClick={clearFilters}
-        className="btn btn-secondary aria-disabled:cursor-not-allowed aria-disabled:bg-transparent aria-disabled:text-soft aria-disabled:shadow-none"
+        className="btn btn-outline min-h-13 aria-disabled:cursor-not-allowed aria-disabled:border-rule aria-disabled:text-soft"
       >
         Clear filters
       </button>

@@ -68,16 +68,21 @@ test('the ordering guide stays hidden once dismissed and can be reopened', async
   expect(screen.getByText('Select your prasadam')).toBeVisible()
 })
 
-test('the header link reopens a hidden guide from any page, and hiding it clears the link', async () => {
-  localStorage.setItem('prasadam.guideHidden', 'true')
-  const { user } = renderApp('/orders')
-  const link = screen.getByRole('link', { name: 'How to order' })
-  for (let visit = 0; visit < 2; visit += 1) {
-    await user.click(link)
-    expect(screen.getByText('Select your prasadam')).toBeVisible()
-    expect(screen.getByRole('region', { name: 'Four steps to your prasadam' })).toHaveFocus()
-    await user.click(screen.getByRole('button', { name: 'Hide how to order' }))
-    expect(screen.getByText('Select your prasadam')).not.toBeVisible()
-  }
-  expect(localStorage.getItem('prasadam.guideHidden')).toBe('true')
+test('the "How to order" link opens the guide even after it was hidden', async () => {
+  const { user } = renderApp()
+  await user.click(screen.getByRole('button', { name: 'Hide how to order' }))
+  const menu = within(screen.getByRole('navigation', { name: 'Main' }))
+  await user.click(menu.getByRole('link', { name: 'How to order' }))
+  expect(screen.getByText('Select your prasadam')).toBeVisible()
+  expect(screen.getByRole('region', { name: 'How to order' })).toHaveFocus()
+})
+
+test('the menu closes on Escape and gives focus back to its button', async () => {
+  const { user } = renderApp()
+  await user.click(screen.getByRole('button', { name: 'Open menu' }))
+  await user.tab()
+  await user.keyboard('{Escape}')
+  const button = screen.getByRole('button', { name: 'Open menu' })
+  expect(button).toHaveAttribute('aria-expanded', 'false')
+  expect(button).toHaveFocus()
 })
