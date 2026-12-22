@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Personal agent settings and tool state
+.claude/settings.local.json
+.impeccable/
