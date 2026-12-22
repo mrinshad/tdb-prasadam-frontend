@@ -20,4 +20,4 @@ Prasadam pre-order frontend. React, strict TypeScript, Vite, Tailwind, React Rou
 ## Git
 
 - Never commit to `main`. One branch and PR per milestone, small commits with descriptive messages.
-- PRs use `.github/pull_request_template.md` and are reviewed and merged by the maintainer.
+- PRs use `.github/pull_request_template.md`, get a line-level review, and are squash-merged. Keep the branches.
