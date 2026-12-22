@@ -1,6 +1,6 @@
 import { ClipboardCheck, ShoppingBasket } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { TempleRoof } from '../../components/TempleRoof'
 import { readStorage, writeStorage } from '../../lib/storage'
 import { ItemPicture } from './ItemPicture'
@@ -19,6 +19,7 @@ const steps = [
 
 export function OrderGuide() {
   const { hash, key } = useLocation()
+  const navigate = useNavigate()
   const section = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(() => readStorage(STORAGE_KEY) !== 'true')
 
@@ -33,6 +34,8 @@ export function OrderGuide() {
   function toggle() {
     setOpen(!open)
     writeStorage(STORAGE_KEY, String(open))
+    // Otherwise a refresh would open the guide again.
+    if (open && hash) navigate({ hash: '' }, { replace: true })
   }
 
   return (
