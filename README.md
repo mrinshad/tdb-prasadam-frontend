@@ -4,11 +4,23 @@ A frontend for pre-ordering prasadam at temples in Kerala and collecting it at a
 
 This is not an official Travancore Devaswom Board service. It runs on a simulated, in-memory API with sample data.
 
+## What it does
+
+**Devotees** choose a temple, browse and search its prasadam, fill a cart, enter collection details and receive an order number.
+
+**Counter staff** find orders by mobile number, collection date or status, and cancel confirmed ones.
+
+Every page is available in English and Malayalam, on phones and larger screens, and works with a keyboard.
+
+Built with React, TypeScript, Vite, Tailwind CSS, React Router and TanStack Query, and tested with Vitest and React Testing Library.
+
 ## Getting started
 
-Requires Node.js 22.12 or newer.
+Requires Node.js 22.12 or newer, with npm.
 
 ```sh
+git clone https://github.com/mrinshad/tdb-prasadam-frontend.git
+cd tdb-prasadam-frontend
 npm install
 npm run dev
 ```
@@ -29,7 +41,7 @@ npm run dev
 VITE_MOCK_FAILURE_RATE=0 npm run dev
 ```
 
-Orders and stock are kept in memory and reset when the page is reloaded.
+Orders and stock are kept in memory and reset when the page is reloaded. The cart, chosen temple and language are kept in the browser's `localStorage`.
 
 There is no staff sign-in: anyone can open the counter staff view. No payment is collected or simulated.
 
@@ -38,6 +50,22 @@ There is no staff sign-in: anyone can open the counter staff view. No payment is
 The five temples are real. Offerings, prices, pack sizes, counters, stock and orders are illustrative and are not verified official information.
 
 Each item has a maximum quantity per order. The Aravana limit of 30 follows [a reported restriction at Sabarimala](https://www.newindianexpress.com/states/kerala/2026/Dec/16/sabarimala-restricts-aravana-sale-to-30-tins-per-person-over-alleged-misuse) announced on 16 December 2026. The other limits are assumptions. Limits apply to a single order, not to a person across several orders.
+
+Other rules: one temple per order, collection today or later in Indian time, and only confirmed orders can be cancelled. Stock is a single count per item, not per date, and is not reserved while items are in a cart.
+
+The Malayalam text has not been checked by a professional translator.
+
+## Development
+
+[docs/development.md](docs/development.md) describes the branch, worktree and review workflow, and [AGENTS.md](AGENTS.md) the coding conventions.
+
+The work was delivered in five pull requests:
+
+1. [Prasadam catalogue](https://github.com/mrinshad/tdb-prasadam-frontend/pull/1)
+2. [Cart and collection details](https://github.com/mrinshad/tdb-prasadam-frontend/pull/2)
+3. [Order confirmation](https://github.com/mrinshad/tdb-prasadam-frontend/pull/3)
+4. [Counter staff orders](https://github.com/mrinshad/tdb-prasadam-frontend/pull/4)
+5. [Storefront design, mobile, accessibility and Malayalam](https://github.com/mrinshad/tdb-prasadam-frontend/pull/5)
 
 ## Asset credits
 
