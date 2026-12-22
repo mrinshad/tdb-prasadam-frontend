@@ -54,7 +54,7 @@ export function ConfirmationPage() {
       <ol className="mt-3 list-decimal space-y-2 pl-6 marker:font-bold">
         <li>Write down the order number or take a photo of this page.</li>
         <li>
-          Go to {order.counterName} at the temple on {formatDate(order.collectionDate)}.
+          Go to {order.counterName} on {formatDate(order.collectionDate)}.
         </li>
         <li>Tell the counter staff your order number or mobile number.</li>
       </ol>
