@@ -5,6 +5,7 @@ import { getItems } from '../../api/mockApi'
 import type { Temple } from '../../api/types'
 import { EmptyNotice, ErrorNotice } from '../../components/Notice'
 import { ItemRow } from './ItemRow'
+import { templePhotos } from './templePhotos'
 
 export function Catalogue({ temple }: { temple: Temple }) {
   const [search, setSearch] = useState('')
@@ -14,6 +15,7 @@ export function Catalogue({ temple }: { temple: Temple }) {
     queryFn: () => getItems(temple.id),
   })
 
+  const photo = templePhotos[temple.id]
   const available = itemsQuery.data?.filter((item) => item.active) ?? []
   const term = search.trim().toLowerCase()
   const matches = available.filter(
@@ -23,13 +25,24 @@ export function Catalogue({ temple }: { temple: Temple }) {
   return (
     <section aria-labelledby="catalogue-heading">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b-2 border-leaf pb-4">
-        <div>
-          <h2 id="catalogue-heading" className="text-2xl">
-            Prasadam at {temple.place}
-          </h2>
-          <p className="text-soft">
-            {temple.name}, {temple.district}
-          </p>
+        <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row sm:items-end">
+          {photo && (
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={800}
+              height={450}
+              className="aspect-5/2 w-full rounded-sm object-cover sm:aspect-video sm:w-60"
+            />
+          )}
+          <div>
+            <h2 id="catalogue-heading" className="text-2xl">
+              Prasadam at {temple.place}
+            </h2>
+            <p className="text-soft">
+              {temple.name}, {temple.district}
+            </p>
+          </div>
         </div>
         <div className="w-full sm:w-72">
           <label htmlFor="item-search" className="mb-1 block font-semibold">
