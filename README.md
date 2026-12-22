@@ -51,4 +51,18 @@ Temple photographs come from Wikimedia Commons and were cropped, resized and com
 | Aranmula | [Prasanth C7](https://commons.wikimedia.org/wiki/File:Aranmula_Temple_View.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Chengannur | [Balaji Kasirajan](https://commons.wikimedia.org/wiki/File:Mahadeva_temple,_Chengannur_-_Entrance.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
-Prasadam and temple roof drawings are original. The typeface is [Anek Malayalam](https://github.com/EkType/Anek) (SIL Open Font License), and interface icons are from [Lucide](https://lucide.dev) (ISC).
+The prasadam pictures and the hero dish are original 3D renders made for this project. They are temporary stand-ins, not photographs of what the temples serve. The lotus mark is an original drawing.
+
+The typefaces are [Onest](https://github.com/googlefonts/onest) for Latin and [Anek Malayalam](https://github.com/EkType/Anek) for Malayalam (both SIL Open Font License). Interface icons are from [Lucide](https://lucide.dev) (ISC).
+
+### Replacing the temporary pictures
+
+Keep the file name, or change the import next to it.
+
+| Picture | Location | Size |
+| --- | --- | --- |
+| Hero dish | `src/assets/hero/uruli.webp` | Transparent cutout, about 1400 px wide |
+| Prasadam | `src/assets/prasadam/`, listed in `ProductImage.tsx` | 5:4, at least 720 × 576 |
+| Temples | `src/assets/temples/`, listed in `templePhotos.ts` with the point to keep in view | At least 800 × 450 |
+
+The ordering guide reuses the laddu picture.

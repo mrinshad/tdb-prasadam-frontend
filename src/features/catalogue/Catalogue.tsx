@@ -6,7 +6,7 @@ import { EmptyNotice, ErrorNotice } from '../../components/Notice'
 import { CartBar } from '../cart/CartBar'
 import { ProductCard } from './ProductCard'
 
-const grid = 'mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4'
+const grid = 'mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4'
 
 export function Catalogue({ temple }: { temple: Temple }) {
   const [search, setSearch] = useState('')
@@ -41,7 +41,7 @@ export function Catalogue({ temple }: { temple: Temple }) {
             <Search
               aria-hidden="true"
               size={22}
-              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-lotus"
+              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-soft"
             />
             <input
               id="item-search"
@@ -98,12 +98,11 @@ function LoadingCards() {
   return (
     <div aria-hidden="true" className={`${grid} animate-pulse`}>
       {Array.from({ length: 8 }, (_, index) => (
-        <div key={index} className="flex overflow-hidden rounded-3xl border border-rule sm:flex-col">
-          <div className="w-[36%] shrink-0 bg-blush sm:aspect-square sm:w-auto" />
-          <div className="h-52 flex-1 space-y-4 p-5">
-            <div className="h-6 w-3/4 rounded-full bg-blush" />
-            <div className="h-5 w-1/2 rounded-full bg-blush" />
-            <div className="h-8 w-2/3 rounded-full bg-blush" />
+        <div key={index} className="overflow-hidden rounded-2xl border border-rule">
+          <div className="aspect-5/4 bg-stone" />
+          <div className="h-56 space-y-4 p-5">
+            <div className="h-5 w-3/4 rounded-lg bg-stone" />
+            <div className="h-5 w-1/2 rounded-lg bg-stone" />
           </div>
         </div>
       ))}

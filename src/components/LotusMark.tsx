@@ -1,11 +1,14 @@
-/** The brand mark: three lotus petals around a lamp flame. Original drawing. */
+/** One lotus petal, 100 × 120. It is the middle of the mark and the shape behind the hero dish. */
+export const petal =
+  'M50 0C73 19 92 44 92 72c0 28-19 46-42 48C27 118 8 100 8 72 8 44 27 19 50 0Z'
+
+/** The brand mark: three lotus petals. Original drawing. */
 export function LotusMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
-      <path d="M20 34C9 34 3 27 2 17c8 0 15 5 18 17Z" className="fill-rose" />
-      <path d="M20 34c11 0 17-7 18-17-8 0-15 5-18 17Z" className="fill-lotus-deep" />
-      <path d="M20 5c7 7 9 13 9 18 0 6-4 10-9 11-5-1-9-5-9-11 0-5 2-11 9-18Z" className="fill-lotus" />
-      <path d="M20 18c2.500 3 3.500 5 3.500 7a3.500 3.500 0 0 1-7 0c0-2 1-4 3.500-7Z" className="fill-marigold" />
+    <svg viewBox="0 0 40 32" className={`fill-lotus ${className}`} aria-hidden="true">
+      <path d="M12.5 28.5C5.5 26.5 1 20 1 11c5 .4 8.7 2.2 11.2 5-1 4.5-1 8.7.3 12.5Z" />
+      <path d="M27.5 28.5C34.5 26.5 39 20 39 11c-5 .4-8.7 2.2-11.2 5 1 4.5 1 8.7-.3 12.5Z" />
+      <path d={petal} transform="translate(8.75 1.5) scale(.225 .25)" />
     </svg>
   )
 }
@@ -13,10 +16,8 @@ export function LotusMark({ className }: { className?: string }) {
 export function Brand() {
   return (
     <span className="flex items-center gap-2.5">
-      <LotusMark className="size-10 shrink-0" />
-      <span className="text-xl font-bold tracking-tight whitespace-nowrap sm:text-[1.375rem]">
-        TDB Prasadam
-      </span>
+      <LotusMark className="h-7 w-9 shrink-0" />
+      <span className="text-xl font-bold tracking-tight whitespace-nowrap">TDB Prasadam</span>
     </span>
   )
 }

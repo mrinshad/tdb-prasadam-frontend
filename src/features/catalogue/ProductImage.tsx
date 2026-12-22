@@ -1,21 +1,46 @@
 import type { Item } from '../../api/types'
-import { PackShot } from './PackShot'
+import ada from '../../assets/prasadam/ada.webp'
+import appam from '../../assets/prasadam/appam.webp'
+import aravana from '../../assets/prasadam/aravana.webp'
+import aval from '../../assets/prasadam/aval.webp'
+import laddu from '../../assets/prasadam/laddu.webp'
+import modakam from '../../assets/prasadam/modakam.webp'
+import neypayasam from '../../assets/prasadam/neypayasam.webp'
+import palpayasam from '../../assets/prasadam/palpayasam.webp'
+import panchamritham from '../../assets/prasadam/panchamritham.webp'
+import sharkara from '../../assets/prasadam/sharkara.webp'
+import thrimadhuram from '../../assets/prasadam/thrimadhuram.webp'
+import unniyappam from '../../assets/prasadam/unniyappam.webp'
+import { LotusMark } from '../../components/LotusMark'
 
 /**
- * Product photographs by item name. Import a square image, at least 800 × 800,
- * and add it here; the pack placeholder is used for any name that is missing.
+ * Temporary rendered pictures, by item name. Replace a file with a 5:4 photograph,
+ * at least 720 × 576, to change it everywhere.
  */
-const productPhotos: Partial<Record<string, string>> = {}
+const pictures: Partial<Record<string, string>> = {
+  Ada: ada,
+  Appam: appam,
+  Aravana: aravana,
+  'Aval Nivedyam': aval,
+  Laddu: laddu,
+  Modakam: modakam,
+  Neypayasam: neypayasam,
+  Palpayasam: palpayasam,
+  Panchamritham: panchamritham,
+  'Sharkara Payasam': sharkara,
+  Thrimadhuram: thrimadhuram,
+  Unniyappam: unniyappam,
+}
 
-/** Fills a square tile. Decorative: the product name is always beside it. */
+/** Decorative: the product name is always beside it. */
 export function ProductImage({ item, className = '' }: { item: Item; className?: string }) {
-  const photo = productPhotos[item.name]
+  const picture = pictures[item.name]
   return (
-    <div className={`aspect-square overflow-hidden bg-blush ${className}`}>
-      {photo ? (
-        <img src={photo} alt="" loading="lazy" className="size-full object-cover" />
+    <div className={`flex aspect-5/4 items-center justify-center overflow-hidden bg-stone ${className}`}>
+      {picture ? (
+        <img src={picture} alt="" width={640} height={512} className="size-full object-cover" />
       ) : (
-        <PackShot item={item} className="size-full p-[7%]" />
+        <LotusMark className="w-1/4 opacity-30" />
       )}
     </div>
   )
