@@ -35,7 +35,9 @@ npm run dev
 
 ## Mock API
 
-`src/api/mockApi.ts` answers every call after 200–1000 ms and fails 10% of calls at random, so error handling is easy to see. Set `VITE_MOCK_FAILURE_RATE` (0 to 1) to change that:
+> **The errors you see are on purpose.** About 1 in 10 requests fails at random, so that the error messages, "Try again" buttons and recovery steps can be seen in use. "We could not reach the prasadam service. Please try again." is one of these simulated errors, not a fault in the app. Press **Try again** to continue. Your cart and form entries are kept.
+
+`src/api/mockApi.ts` also waits 200–1000 ms before each answer, so that the loading states can be seen. Set `VITE_MOCK_FAILURE_RATE` (0 to 1) to change how often requests fail. To turn the simulated errors off:
 
 ```sh
 VITE_MOCK_FAILURE_RATE=0 npm run dev

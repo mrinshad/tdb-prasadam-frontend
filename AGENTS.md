@@ -23,6 +23,7 @@ A frontend for pre-ordering prasadam at five Kerala temples, with a counter staf
 
 - Keep it simple. No new dependencies, abstractions or features without a clear need.
 - All server data goes through `src/api/mockApi.ts` and the hooks in `queries.ts`. Never import `seed.ts` from the UI.
+- The mock API fails about 10% of calls on purpose, to show the error and retry states. Do not "fix" this or hide it with automatic retries. Use `VITE_MOCK_FAILURE_RATE=0` to turn it off locally.
 - The API validates everything before it changes orders or stock, and calculates totals itself. Keep the UI and API limits in step by sharing code, as `src/lib/validation.ts` does.
 - Cart state uses Context and `useReducer`. Cart, chosen temple, language and the hidden guide persist in `localStorage`; orders and stock never do.
 - Order filters and pagination live in the URL.
