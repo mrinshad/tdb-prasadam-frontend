@@ -84,7 +84,8 @@ test('stock sold while checking out is explained and nothing is ordered', async 
   await submit(user, 'Try again')
   expect(screen.getByRole('alert')).toHaveTextContent('needs attention')
   await user.click(screen.getByRole('button', { name: 'Remove Appam from cart' }))
-  await submit(user, 'Try again')
+  expect(screen.queryByRole('alert')).toBeNull()
+  await submit(user)
   expect(await screen.findByRole('heading', { name: 'Your order is confirmed' })).toBeVisible()
 })
 
