@@ -1,1 +1,119 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/anek-malayalam/wdth.css';
+
+/* Unbleached kasavu cotton, banana leaf, brass and laterite. */
+@theme {
+  --font-sans: 'Anek Malayalam Variable', system-ui, sans-serif;
+  --color-cloth: #fbf7ec;
+  --color-sand: #f1e8d3;
+  --color-rule: #d9caa6;
+  --color-ink: #251d14;
+  --color-soft: #5f5343;
+  --color-leaf: #1d4a33;
+  --color-leaf-deep: #12352a;
+  --color-leaf-tint: #e4ecdc;
+  --color-brass: #b07d1e;
+  --color-brass-light: #e9b949;
+  --color-laterite: #96311c;
+  --color-laterite-tint: #f8e6dd;
+}
+
+@layer base {
+  html {
+    accent-color: var(--color-leaf);
+    scrollbar-color: var(--color-brass) var(--color-sand);
+  }
+
+  body {
+    background: var(--color-cloth);
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-brass-light);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+
+  .on-leaf :focus-visible {
+    outline-color: var(--color-brass-light);
+  }
+}
+
+/* The woven gold border of a kasavu cloth: one broad band, one fine line. */
+@utility kasavu {
+  height: 9px;
+  border-top: 5px solid var(--color-brass-light);
+  border-bottom: 1px solid var(--color-brass-light);
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  transition: background-color 150ms ease-out;
+}
+
+@utility btn-primary {
+  background: var(--color-leaf);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background: var(--color-leaf-deep);
+  }
+}
+
+@utility btn-secondary {
+  border: 1.5px solid var(--color-leaf);
+  color: var(--color-leaf);
+
+  &:hover:not(:disabled) {
+    background: var(--color-leaf-tint);
+  }
+}
+
+@utility field {
+  min-height: 3rem;
+  width: 100%;
+  border: 1.5px solid #8a7a5e;
+  border-radius: 4px;
+  background: white;
+  padding: 0.5rem 0.875rem;
+
+  &::placeholder {
+    color: var(--color-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
