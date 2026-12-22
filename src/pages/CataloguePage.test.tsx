@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import { expect, test } from 'vitest'
-import { failNextCalls } from '../api/mockApi'
+import { configureMockApi, failNextCalls } from '../api/mockApi'
 import { renderApp } from '../test/renderApp'
 
 const item = (name: string) => screen.queryByRole('heading', { level: 3, name })
@@ -51,9 +51,11 @@ test('a failed load shows an error and recovers on retry', async () => {
   await user.click(screen.getByRole('radio', { name: /Vaikom/ }))
   expect(await screen.findByRole('alert')).toHaveTextContent('could not reach')
 
+  configureMockApi({ minLatencyMs: 50, maxLatencyMs: 50 })
   await user.click(screen.getByRole('button', { name: 'Try again' }))
-  expect(await screen.findByRole('heading', { name: 'Palpayasam' })).toBeVisible()
+  expect(screen.getByRole('status')).toHaveTextContent('Loading prasadam')
   expect(screen.queryByRole('alert')).toBeNull()
+  expect(await screen.findByRole('heading', { name: 'Palpayasam' })).toBeVisible()
 })
 
 test('the ordering guide stays hidden once dismissed and can be reopened', async () => {
