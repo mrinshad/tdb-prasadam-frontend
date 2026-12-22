@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useOrders } from '../api/queries'
 import type { Order } from '../api/types'
 import { EmptyNotice, ErrorNotice } from '../components/Notice'
@@ -12,14 +12,20 @@ export function OrdersPage() {
   const ordersQuery = useOrders(filters.query)
   const [toCancel, setToCancel] = useState<Order>()
   const [message, setMessage] = useState('')
+  const results = useRef<HTMLParagraphElement>(null)
   const { data } = ordersQuery
+
+  // The button that opened the dialog is gone once its order is cancelled.
+  useEffect(() => {
+    if (message) results.current?.focus()
+  }, [message])
 
   return (
     <>
       <h1 className="text-3xl sm:text-4xl">Counter staff: orders</h1>
       <OrderFilters {...filters} />
 
-      <p role="status" className="mt-5 font-semibold">
+      <p ref={results} role="status" tabIndex={-1} className="mt-5 font-semibold outline-none">
         {message && <span className="block text-leaf">{message}</span>}
         {ordersQuery.isFetching
           ? 'Loading orders…'

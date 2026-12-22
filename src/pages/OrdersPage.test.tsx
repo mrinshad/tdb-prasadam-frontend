@@ -66,6 +66,7 @@ test('cancelling asks first, recovers from failure, and restores stock once', as
   await user.dblClick(screen.getByRole('button', { name: 'Try again' }))
 
   expect(await screen.findByText(`Order ${order.id} is cancelled.`)).toBeVisible()
+  expect(screen.getByRole('status')).toHaveFocus()
   const row = screen.getByText(order.id).closest('tr')!
   expect(within(row).getByText('Cancelled')).toBeVisible()
   await waitFor(() => expect(within(row).queryByRole('button')).toBeNull())
