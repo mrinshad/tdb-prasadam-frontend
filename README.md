@@ -31,6 +31,8 @@ VITE_MOCK_FAILURE_RATE=0 npm run dev
 
 Orders and stock are kept in memory and reset when the page is reloaded.
 
+There is no staff sign-in: anyone can open the counter staff view. No payment is collected or simulated.
+
 ## Sample data
 
 The five temples are real. Offerings, prices, pack sizes, counters, stock and orders are illustrative and are not verified official information.
