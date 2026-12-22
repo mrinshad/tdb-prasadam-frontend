@@ -21,6 +21,7 @@ export function CheckoutPage() {
 
   return (
     <>
+      <title>My cart | TDB Prasadam</title>
       <h1 ref={heading} tabIndex={-1} className="text-3xl outline-none sm:text-4xl">
         Your cart
       </h1>

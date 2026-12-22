@@ -11,6 +11,7 @@ export function ConfirmationPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
+      <title>Order confirmed | TDB Prasadam</title>
       <div className="flex items-start gap-4">
         <CircleCheck aria-hidden="true" className="mt-1 size-10 shrink-0 text-leaf" />
         <div>

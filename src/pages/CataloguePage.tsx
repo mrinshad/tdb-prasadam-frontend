@@ -15,6 +15,7 @@ export function CataloguePage() {
 
   return (
     <>
+      <title>Order prasadam | TDB Prasadam</title>
       <h1 className="text-3xl sm:text-4xl">Order prasadam, collect at the temple</h1>
       <OrderGuide />
       {templesQuery.isError ? (

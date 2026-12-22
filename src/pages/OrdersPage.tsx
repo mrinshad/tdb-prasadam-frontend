@@ -22,6 +22,7 @@ export function OrdersPage() {
 
   return (
     <>
+      <title>Counter staff orders | TDB Prasadam</title>
       <h1 className="text-3xl sm:text-4xl">Counter staff: orders</h1>
       <OrderFilters {...filters} />
 

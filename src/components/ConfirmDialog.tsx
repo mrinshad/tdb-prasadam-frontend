@@ -46,15 +46,8 @@ export function ConfirmDialog(props: Props) {
           {error}
         </p>
       )}
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse sm:justify-start">
-        <button
-          type="button"
-          aria-disabled={pending}
-          className="btn btn-primary aria-disabled:opacity-70"
-          onClick={() => !pending && onConfirm()}
-        >
-          {confirmLabel}
-        </button>
+      {/* The safe choice comes first, so the dialog opens with focus on it. */}
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
         <button
           type="button"
           aria-disabled={pending}
@@ -62,6 +55,14 @@ export function ConfirmDialog(props: Props) {
           onClick={() => !pending && onCancel()}
         >
           {cancelLabel}
+        </button>
+        <button
+          type="button"
+          aria-disabled={pending}
+          className="btn btn-primary aria-disabled:opacity-70"
+          onClick={() => !pending && onConfirm()}
+        >
+          {confirmLabel}
         </button>
       </div>
     </dialog>
